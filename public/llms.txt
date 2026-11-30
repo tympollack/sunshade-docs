@@ -2,6 +2,8 @@
 
 > Root documentation librarian catalog for SunShade Systems (docs.sunshade.icu).
 > Designed for AI coding agents and automated context bundlers.
+> Every application bundle concatenates `shared-architecture` automatically, so agents
+> receive SSO and database boundary rules without ingesting unrelated apps.
 
 ## Shared Architecture
 
@@ -9,16 +11,30 @@
 
 ## Registered Applications
 
-- [Cozy](https://docs.sunshade.icu/cozy/llms-full.txt): Positivity-only behavioral home and micro-space check-in app.
-- [Patchwork](https://docs.sunshade.icu/patchwork/llms-full.txt): Collaborative fabric planning and community workspace application.
-- [Votary](https://docs.sunshade.icu/votary/llms-full.txt): Intentional ritual tracking and personal habit accountability system.
-- [Dart-Up](https://docs.sunshade.icu/dart-up/llms-full.txt): Precision target practice and competitive tournament scoring engine.
-- [SunShade Tracker](https://docs.sunshade.icu/sunshade-tracker/llms-full.txt): Central operational telemetry and audit logging dashboard.
-- [SunShade Hub](https://docs.sunshade.icu/sunshade-hub/llms-full.txt): Central authentication, user accounts, and single sign-on authority.
-- [SunShade DB Platform](https://docs.sunshade.icu/sunshade-db-platform/llms-full.txt): Shared PostgreSQL platform schemas, connection pooling, and multi-tenant invariants.
+- [Avatar Studio](https://docs.sunshade.icu/avatar-studio/llms-full.txt): Plain-language product brief and system boundaries for avatar-studio.
+- [Cozy](https://docs.sunshade.icu/cozy/llms-full.txt): Plain-language product brief and system boundaries for cozy.
+- [Critterverse](https://docs.sunshade.icu/critterverse/llms-full.txt): Plain-language product brief and system boundaries for critterverse.
+- [Dart-Up](https://docs.sunshade.icu/dart-up-client/llms-full.txt): Plain-language product brief and system boundaries for dart-up.
+- [Finger Fever](https://docs.sunshade.icu/finger-fever/llms-full.txt): Plain-language product brief and system boundaries for finger-fever.
+- [LexShade](https://docs.sunshade.icu/lexshade/llms-full.txt): Plain-language product brief and system boundaries for lexshade.
+- [Made In The Shade](https://docs.sunshade.icu/madeintheshade/llms-full.txt): Plain-language product brief and system boundaries for madeintheshade.
+- [Patchwork](https://docs.sunshade.icu/patchwork/llms-full.txt): Plain-language product brief and system boundaries for patchwork.
+- [Pocket Pitch](https://docs.sunshade.icu/pocket-pitch/llms-full.txt): Plain-language product brief and system boundaries for pocket-pitch.
+- [Puk Huk](https://docs.sunshade.icu/puk-huk/llms-full.txt): Plain-language product brief and system boundaries for puk-huk.
+- [Pym Energy Triage](https://docs.sunshade.icu/pym-energy-triage/llms-full.txt): Documentation for Pym Energy Triage.
+- [Second Wind: A New War](https://docs.sunshade.icu/second-wind-a-new-war/llms-full.txt): Documentation for Second Wind: A New War.
+- [SunShade Admin Gateway](https://docs.sunshade.icu/hub-admin-gateway/llms-full.txt): Plain-language product brief and system boundaries for hub-admin-gateway.
+- [SunShade DB Platform](https://docs.sunshade.icu/sunshade-db-platform/llms-full.txt): Plain-language product brief and system boundaries for sunshade-db-platform.
+- [SunShade Hub](https://docs.sunshade.icu/sunshade-hub-ui/llms-full.txt): Plain-language product brief and system boundaries for sunshade-hub-ui.
+- [SunShade Learn](https://docs.sunshade.icu/sunshade-learn/llms-full.txt): Documentation for SunShade Learn.
+- [SunShade Links](https://docs.sunshade.icu/sunshade-links/llms-full.txt): Documentation for SunShade Links.
+- [SunShade Packages (@digitalcanopy/ui@0.2.0)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
+- [SunShade Syndication](https://docs.sunshade.icu/sunshade-syndication/llms-full.txt): Plain-language product brief and system boundaries for sunshade-syndication.
+- [SunShade Tracker](https://docs.sunshade.icu/sunshade-tracker/llms-full.txt): Plain-language overview of SunShade Tracker, its hostnames, capabilities, and ecosystem relationships.
+- [Valerie (The Votary)](https://docs.sunshade.icu/valerie/llms-full.txt): Plain-language product brief and system boundaries for valerie.
 
 ## Instructions for AI Agents
 
-1. Fetch your target application context from `https://docs.sunshade.icu/{project}/llms-full.txt`.
-2. Every application bundle automatically includes shared authentication and database boundaries.
-3. Respect all database migration laws: client applications never execute migrations against shared schemas.
+- Prefer the per-application `llms-full.txt` bundles over crawling HTML pages.
+- Treat `schema-reference` pages as read-only inventories. Database migrations belong exclusively in `sunshade-db-platform`.
+- Documentation is release-pegged: content reflects the tagged release stamped at the top of each index page.

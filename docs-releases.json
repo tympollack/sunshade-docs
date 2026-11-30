@@ -1,0 +1,108 @@
+{
+  "$comment": "Release lockfile. Records the last compiled release per repo so each run can diff tag-to-tag. Managed automatically by scripts/compile-docs.mjs - do not hand-edit.",
+  "avatar-studio": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "a7732bd6eddd8c8800332b8fe553ebc3fd988cb5",
+    "released_at": null
+  },
+  "cozy": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "80706c58f304203252650e0f13b123a9b628edf1",
+    "released_at": null
+  },
+  "critterverse": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "2993ea9196b8f069b756f4933238b2e5432c3d63",
+    "released_at": null
+  },
+  "dart-up-client": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "6dc6f4ed618b35af3a5f01999e7fb05da9eb5cce",
+    "released_at": null
+  },
+  "finger-fever": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "7b70e4bf8a4e21d9a0e21b0e4426a9b39a707b74",
+    "released_at": null
+  },
+  "hub-admin-gateway": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "b45a3fee77fddf28f0f032c835cb08da5f7e779f",
+    "released_at": null
+  },
+  "lexshade": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "8ef51a8c0c2a8398e4b986e533b4ee33582cdafa",
+    "released_at": null
+  },
+  "madeintheshade": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "e0c01541eb29a6e4f1bf7b7ec5bccba070a406ec",
+    "released_at": null
+  },
+  "patchwork": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "93b5522f78fe9086d805eadcd495cb3c900b33b0",
+    "released_at": null
+  },
+  "pocket-pitch": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "6faf26005ce65329eafd5b9684d405997d0b58e5",
+    "released_at": null
+  },
+  "puk-huk": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "6c0511f02a51384558d3ca5855e35abff5b0b4ac",
+    "released_at": null
+  },
+  "pym-energy-triage": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "2cc0cd31bbb8137908fdab6d375ee67b5bb65922",
+    "released_at": null
+  },
+  "second-wind-a-new-war": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "8384350d18b2f200f3eca975d8d3e9eed951178b",
+    "released_at": null
+  },
+  "sunshade-db-platform": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "0bf0a3fe2df182e8788c6ce7ebddc07a40fb9535",
+    "released_at": null
+  },
+  "sunshade-hub-ui": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "840d6ce4c3588e497525b74abad3823c37c606e4",
+    "released_at": null
+  },
+  "sunshade-learn": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "5598d5e84b82f379277af9af67a7efad0401a903",
+    "released_at": null
+  },
+  "sunshade-links": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "80e389bc2e58327c15e2b5f324ed2292354b202b",
+    "released_at": null
+  },
+  "sunshade-packages": {
+    "tag": "@digitalcanopy/ui@0.2.0",
+    "sha": "9cbae192071405b048572272b4db635cc8e6a54c",
+    "released_at": "2026-11-28T13:51:47Z"
+  },
+  "sunshade-syndication": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
+    "released_at": null
+  },
+  "sunshade-tracker": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
+    "released_at": null
+  },
+  "valerie": {
+    "tag": "v0.0.0-unreleased",
+    "sha": "96c03b51cc3108b3a2b6893504da4d5badf10dd7",
+    "released_at": null
+  }
+}

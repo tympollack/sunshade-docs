@@ -1,0 +1,26 @@
+{
+  "$comment": "Central registry of product repositories compiled into docs.sunshade.icu. Slug equals the repo name. The default branch is resolved dynamically at compile time - do not hardcode it here. The stack field is a hint; extraction is driven by filesystem evidence detected in each repo.",
+  "repos": [
+    { "slug": "sunshade-tracker", "repo": "tympollack/sunshade-tracker", "label": "SunShade Tracker", "wave": 1, "stack": "nextjs" },
+    { "slug": "sunshade-hub-ui", "repo": "tympollack/sunshade-hub-ui", "label": "SunShade Hub", "wave": 1, "stack": "nextjs" },
+    { "slug": "hub-admin-gateway", "repo": "tympollack/hub-admin-gateway", "label": "SunShade Admin Gateway", "wave": 1, "stack": "worker" },
+    { "slug": "sunshade-db-platform", "repo": "tympollack/sunshade-db-platform", "label": "SunShade DB Platform", "wave": 1, "stack": "supabase" },
+    { "slug": "sunshade-packages", "repo": "tympollack/sunshade-packages", "label": "SunShade Packages", "wave": 1, "stack": "packages" },
+    { "slug": "sunshade-syndication", "repo": "tympollack/sunshade-syndication", "label": "SunShade Syndication", "wave": 1, "stack": "nextjs" },
+    { "slug": "sunshade-links", "repo": "tympollack/sunshade-links", "label": "SunShade Links", "wave": 1, "stack": "nextjs" },
+    { "slug": "sunshade-learn", "repo": "tympollack/sunshade-learn", "label": "SunShade Learn", "wave": 1, "stack": "nextjs" },
+    { "slug": "cozy", "repo": "tympollack/cozy", "label": "Cozy", "wave": 2, "stack": "nextjs" },
+    { "slug": "patchwork", "repo": "tympollack/patchwork", "label": "Patchwork", "wave": 2, "stack": "nextjs" },
+    { "slug": "valerie", "repo": "tympollack/valerie", "label": "Valerie (The Votary)", "wave": 2, "stack": "nextjs" },
+    { "slug": "madeintheshade", "repo": "tympollack/madeintheshade", "label": "Made In The Shade", "wave": 2, "stack": "nextjs" },
+    { "slug": "pym-energy-triage", "repo": "tympollack/pym-energy-triage", "label": "Pym Energy Triage", "wave": 2, "stack": "nextjs" },
+    { "slug": "avatar-studio", "repo": "tympollack/avatar-studio", "label": "Avatar Studio", "wave": 3, "stack": "nextjs" },
+    { "slug": "dart-up-client", "repo": "tympollack/dart-up-client", "label": "Dart-Up", "wave": 3, "stack": "flutter" },
+    { "slug": "second-wind-a-new-war", "repo": "tympollack/second-wind-a-new-war", "label": "Second Wind: A New War", "wave": 3, "stack": "flutter" },
+    { "slug": "lexshade", "repo": "tympollack/lexshade", "label": "LexShade", "wave": 3, "stack": "nextjs" },
+    { "slug": "puk-huk", "repo": "tympollack/puk-huk", "label": "Puk Huk", "wave": 3, "stack": "flutter" },
+    { "slug": "pocket-pitch", "repo": "tympollack/pocket-pitch", "label": "Pocket Pitch", "wave": 3, "stack": "flutter" },
+    { "slug": "finger-fever", "repo": "tympollack/finger-fever", "label": "Finger Fever", "wave": 3, "stack": "flutter" },
+    { "slug": "critterverse", "repo": "tympollack/critterverse", "label": "Critterverse", "wave": 3, "stack": "nextjs" }
+  ]
+}

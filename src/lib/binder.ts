@@ -8,6 +8,7 @@ export interface BinderDocumentRecord {
   shortCommit: string;
   committedAt: string;
   sourceRepo: string;
+  tag?: string | null;
 }
 
 export interface BinderIndex {
@@ -28,6 +29,7 @@ export interface PrintedStampQuery {
   hash?: string | null;
   commit?: string | null;
   ts?: string | null;
+  v?: string | null;
 }
 
 export type BinderVerificationStatus =
@@ -57,12 +59,17 @@ export function normalizeDocSlug(rawSlug: string): string {
   return withLeadingSlash;
 }
 
-export function buildVerifyPath(record: Pick<BinderDocumentRecord, 'slug' | 'shortHash' | 'shortCommit'>): string {
+export function buildVerifyPath(
+  record: Pick<BinderDocumentRecord, 'slug' | 'shortHash' | 'shortCommit'> & { tag?: string | null }
+): string {
   const params = new URLSearchParams({
     slug: record.slug,
     hash: record.shortHash,
     commit: record.shortCommit,
   });
+  if (record.tag && !record.tag.endsWith('unreleased')) {
+    params.set('v', record.tag);
+  }
   return `/binder/verify?${params.toString()}`;
 }
 
@@ -98,6 +105,7 @@ export function verifyPrintedStamp(
   const printedHash = (query.hash || '').trim().toLowerCase();
   const printedCommit = (query.commit || '').trim().toLowerCase();
   const printedTs = (query.ts || '').trim();
+  const printedVersion = (query.v || '').trim();
 
   if (!slug) {
     return {
@@ -151,6 +159,11 @@ export function verifyPrintedStamp(
       };
     }
 
+    const liveTag = liveDocument.tag || '';
+    const versionNote =
+      printedVersion && liveTag && printedVersion !== liveTag
+        ? ` Printed at ${printedVersion} — Live is ${liveTag}.`
+        : '';
     return {
       status: 'outdated',
       slug,
@@ -158,7 +171,7 @@ export function verifyPrintedStamp(
       printedCommit,
       printedTs,
       liveDocument,
-      reason: 'Document content has changed since this sheet was printed. Reprint recommended.',
+      reason: `Document content has changed since this sheet was printed.${versionNote} Reprint recommended.`,
     };
   }
 

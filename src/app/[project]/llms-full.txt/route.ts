@@ -139,7 +139,7 @@ export async function GET(
   const appFiles = getMarkdownFiles(appDir);
   if (appFiles.length === 0) {
     return new Response(
-      `Project "${project}" exists, but no documentation files (.md or .mdx) are currently registered.\n\nRun 'npm run sync-docs' to pull submodule content or check the repository docs folder.\n`,
+      `Project "${project}" exists, but no documentation files (.md or .mdx) are currently registered.\n\nRun 'npm run compile-docs' to compile product repo documentation or check the repository docs folder.\n`,
       {
         status: 404,
         headers: {

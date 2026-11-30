@@ -26,6 +26,7 @@ export function BinderVerifier() {
   const hashParam = searchParams.get('hash') ?? '';
   const commitParam = searchParams.get('commit') ?? '';
   const tsParam = searchParams.get('ts') ?? '';
+  const versionParam = searchParams.get('v') ?? '';
 
   const [index, setIndex] = useState<BinderIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -69,8 +70,9 @@ export function BinderVerifier() {
       hash: hashParam,
       commit: commitParam,
       ts: tsParam,
+      v: versionParam,
     });
-  }, [index, slugParam, hashParam, commitParam, tsParam]);
+  }, [index, slugParam, hashParam, commitParam, tsParam, versionParam]);
 
   const sortedDocuments = useMemo(() => {
     if (!index) return [];

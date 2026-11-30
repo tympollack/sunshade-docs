@@ -3,18 +3,17 @@
   "version": "0.0.66",
   "private": true,
   "scripts": {
-    "prebuild": "npm run sync-docs && npm run binder:index",
+    "prebuild": "node scripts/compile-docs.mjs --if-missing && npm run binder:index",
     "build": "next build",
     "dev": "next dev",
     "start": "node scripts/serve-static.mjs",
-    "sync-docs": "node scripts/sync-submodules.mjs",
-    "docs:add": "node scripts/add-project-submodule.mjs",
     "binder:index": "node scripts/build-binder-index.mjs",
     "binder:check": "node scripts/check-binder-drift.mjs",
     "binder:mark-printed": "node scripts/mark-binder-printed.mjs",
     "assets:generate": "node scripts/generate-assets.mjs",
     "test": "node --test tests/*.test.mjs",
-    "types:check": "next typegen && tsc --noEmit"
+    "types:check": "next typegen && tsc --noEmit",
+    "compile-docs": "node scripts/compile-docs.mjs"
   },
   "dependencies": {
     "cn": "^0.5.2",

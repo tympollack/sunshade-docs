@@ -123,33 +123,61 @@ function runGit(args, cwd) {
 }
 
 /**
- * Resolve the latest git commit metadata for a documentation file,
- * automatically delegating to submodule git history under content/docs/apps/<app>.
+ * Read the compile manifest written by scripts/compile-docs.mjs.
+ * Keys are content/docs-relative paths (e.g. "apps/valerie/index.md").
+ */
+export function readCompileManifest(rootDir = ROOT_DIR) {
+  const manifestPath = join(rootDir, '.cache', 'compile-manifest.json');
+  if (!existsSync(manifestPath)) return null;
+  try {
+    return JSON.parse(readFileSync(manifestPath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve commit metadata for a documentation file.
+ *
+ * Compiled app pages under content/docs/apps/<slug> are release-pegged: their
+ * provenance comes from the compile manifest (upstream tag, sha, and release
+ * date), not from local git history, because compiled output is gitignored and
+ * the upstream repos are cloned shallowly at build time.
+ *
+ * Portal-native pages keep using the portal's own git history.
  */
 export function getGitFileMeta(filePath, rootDir = ROOT_DIR) {
   const relFromContent = relative(join(rootDir, 'content', 'docs'), filePath).replace(/\\/g, '/');
-  let gitCwd = rootDir;
-  let gitRelPath = relative(rootDir, filePath).replace(/\\/g, '/');
-  let sourceRepo = 'sunshade-docs';
 
   if (relFromContent.startsWith('apps/')) {
     const parts = relFromContent.split('/');
-    if (parts.length >= 2) {
-      const appSlug = parts[1];
-      const appDir = join(rootDir, 'content', 'docs', 'apps', appSlug);
-      if (existsSync(join(appDir, '.git'))) {
-        gitCwd = appDir;
-        gitRelPath = parts.slice(2).join('/');
-        sourceRepo = appSlug;
-      } else {
-        sourceRepo = appSlug;
-      }
+    const appSlug = parts[1] || '';
+    const manifest = readCompileManifest(rootDir);
+    const entry = manifest?.documents?.[relFromContent];
+    if (entry) {
+      const commit = entry.sha || 'uncommitted';
+      return {
+        commit,
+        shortCommit: commit === 'uncommitted' ? 'local' : commit.slice(0, 7),
+        committedAt: entry.releasedAt || new Date().toISOString(),
+        sourceRepo: entry.sourceRepo || appSlug,
+        tag: entry.tag || null,
+      };
     }
+    // Compiled file missing from the manifest (e.g. compile not run yet):
+    // report the app slug without inventing git metadata.
+    return {
+      commit: 'uncommitted',
+      shortCommit: 'local',
+      committedAt: new Date().toISOString(),
+      sourceRepo: appSlug,
+      tag: null,
+    };
   }
 
-  let raw = runGit(['log', '-1', '--format=%H|%cI', '--', gitRelPath], gitCwd);
+  let raw = runGit(['log', '-1', '--format=%H|%cI', '--', relative(rootDir, filePath).replace(/\\/g, '/')], rootDir);
   if (!raw) {
-    raw = runGit(['log', '-1', '--format=%H|%cI'], gitCwd);
+    raw = runGit(['log', '-1', '--format=%H|%cI'], rootDir);
   }
 
   const [commit = '', committedAt = ''] = raw.split('|');
@@ -158,7 +186,8 @@ export function getGitFileMeta(filePath, rootDir = ROOT_DIR) {
     commit: resolvedCommit,
     shortCommit: resolvedCommit === 'uncommitted' ? 'local' : resolvedCommit.slice(0, 7),
     committedAt: committedAt || new Date().toISOString(),
-    sourceRepo,
+    sourceRepo: 'sunshade-docs',
+    tag: null,
   };
 }
 
