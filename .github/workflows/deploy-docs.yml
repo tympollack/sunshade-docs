@@ -6,30 +6,33 @@ on:
   pull_request:
     branches: [main, staging]
   repository_dispatch:
-    types: [docs-updated, submodule-sync]
+    types: [release-published]
   schedule:
-    - cron: '0 6 * * *'
+    # Lightweight weekly safety sweep (Mondays 06:00 UTC). Release dispatches
+    # drive day-to-day freshness; this catches drift in unreleased repos.
+    - cron: '0 6 * * 1'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force recompilation even if no release tags changed'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       deployments: write
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
       TRACKER_API_KEY: ${{ secrets.TRACKER_API_KEY }}
 
     steps:
-      - name: Checkout repository with submodules
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.SUBMODULES_PAT || github.token }}
-          submodules: recursive
-          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -37,30 +40,59 @@ jobs:
           node-version: 22
           cache: 'npm'
 
+      - name: Fast release check (zero-dependency)
+        id: release-check
+        if: github.event_name != 'push' && inputs.force != true
+        env:
+          GH_SUBMODULE_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN }}
+        run: node scripts/compile-docs.mjs --check
+
       - name: Install dependencies
+        if: steps.release-check.outputs.has_changes != 'false'
         run: npm ci
 
-      - name: Sync and validate documentation submodules
-        run: npm run sync-docs -- --strict
+      - name: Compile release-pegged documentation
+        if: steps.release-check.outputs.has_changes != 'false'
+        env:
+          GH_SUBMODULE_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/compile-docs.mjs --force
 
       - name: Generate Living Binder commit ledger
+        if: steps.release-check.outputs.has_changes != 'false'
         run: npm run binder:index
 
       - name: Check TypeScript types
+        if: steps.release-check.outputs.has_changes != 'false'
         run: npm run types:check
 
       - name: Run automated tests
+        if: steps.release-check.outputs.has_changes != 'false'
         run: npm test
 
       - name: Build static Next.js Documentation Portal
+        if: steps.release-check.outputs.has_changes != 'false'
         run: npm run build
 
       - name: Check Living Binder reprint drift
-        if: github.event_name != 'pull_request'
+        if: steps.release-check.outputs.has_changes != 'false' && github.event_name != 'pull_request'
         run: node scripts/check-binder-drift.mjs --notify-tracker
 
+      - name: Commit release lockfile and digests (main only)
+        if: steps.release-check.outputs.has_changes != 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "sunshade-docs-bot"
+          git config user.email "bot@sunshade.icu"
+          git add docs-releases.json content/docs/whats-new/ public/llms.txt
+          if git diff --cached --quiet; then
+            echo "No lockfile or digest changes to commit."
+          else
+            git commit -m "chore(docs): compile release snapshots and digests [skip ci]"
+            git push
+          fi
+
       - name: Deploy Production to Cloudflare Pages (main)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        if: steps.release-check.outputs.has_changes != 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -68,7 +100,7 @@ jobs:
           command: pages deploy out --project-name=sunshade-docs --branch=main
 
       - name: Deploy Staging to Cloudflare Pages (staging)
-        if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        if: steps.release-check.outputs.has_changes != 'false' && github.ref == 'refs/heads/staging' && github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -76,7 +108,7 @@ jobs:
           command: pages deploy out --project-name=sunshade-docs --branch=staging
 
       - name: Deploy PR Preview to Cloudflare Pages
-        if: github.event_name == 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        if: steps.release-check.outputs.has_changes != 'false' && github.event_name == 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "auth-sso",
-    "database-boundaries"
+    "database-boundaries",
+    "new-repo-checklist"
   ]
 }

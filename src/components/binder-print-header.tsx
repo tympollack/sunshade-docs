@@ -57,6 +57,14 @@ export async function BinderPrintHeader({ slug, title }: BinderPrintHeaderProps)
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-700 dark:text-neutral-300 print:text-black">
+            {effectiveRecord.tag && !effectiveRecord.tag.endsWith('unreleased') ? (
+              <span>
+                Version:{' '}
+                <code className="font-mono font-semibold text-neutral-900 dark:text-neutral-100 print:text-black">
+                  {effectiveRecord.tag}
+                </code>
+              </span>
+            ) : null}
             <span>
               Commit:{' '}
               <code className="font-mono font-semibold text-neutral-900 dark:text-neutral-100 print:text-black">

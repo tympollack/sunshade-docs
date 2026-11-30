@@ -33,8 +33,9 @@ This repository is built with **Next.js (App Router)** and **Fumadocs MDX**.
 
 ## Common Commands
 
-- Sync Git Submodules: `npm run sync-docs`
-- Register Submodule: `npm run docs:add -- --repo <git-url> --slug <slug>`
+- Compile product docs: `npm run compile-docs` (use `--check` for fast change detection, `--force` to recompile)
+- Onboard a repo: add one entry to `repos.json` — see `content/docs/shared-architecture/new-repo-checklist.mdx`
+- Cut a release: `node scripts/ship-release.mjs <patch|minor|major>`
 - Typecheck: `npx tsc --noEmit`
 - Build: `npm run build`
 - Dev Server: `npm run dev`

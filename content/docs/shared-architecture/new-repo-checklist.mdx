@@ -1,0 +1,60 @@
+---
+title: New Repo Documentation Checklist
+description: How to onboard a product repository into the central pull-and-compile documentation engine.
+---
+
+# New Repo Documentation Checklist
+
+Documentation for docs.sunshade.icu is compiled centrally. Product repositories
+need **zero documentation plumbing**: no submodules, no `meta.json`, no
+webhooks, no workflows. The compiler discovers releases, clones the tagged tree,
+and extracts everything it needs.
+
+## To onboard a repository
+
+1. **Add one entry to `repos.json`** in `sunshade-docs`:
+   ```json
+   { "slug": "your-repo", "repo": "tympollack/your-repo", "label": "Your App", "wave": 3, "stack": "nextjs" }
+   ```
+   The slug must equal the repo name. The default branch is resolved dynamically.
+   The `stack` field is a hint only — extraction runs off detected filesystem
+   evidence, so a wrong guess costs nothing.
+
+2. **Maintain a clean root `README.md`.** It becomes the app's index page.
+   Write the first sentence for a stranger: what the service does, in one breath.
+
+3. **Keep `ARCHITECTURE.md`, `AGENTS.md`, and `.env.example` current** when they
+   exist. `.env.example` becomes the generated environment reference, so write
+   inline `#` comments above each variable — they become the table descriptions.
+   Keep all secret placeholders empty.
+
+4. **Write JSDoc/TSDoc blocks at the top of API route handlers.** The first
+   sentence becomes the endpoint summary in the generated API reference.
+
+5. **Optionally maintain a `docs/` folder** in the product repo for long-form
+   narrative. Any `docs/**/*.md(x)` files are compiled into the portal. Write
+   plain markdown; do not rely on custom JSX components.
+
+## To publish documentation updates
+
+Cut a SemVer release on `main` with the shared release script:
+
+```powershell
+node scripts/ship-release.mjs patch   # or minor, major
+```
+
+The script bumps the version, tags, pushes, creates the GitHub Release, and
+dispatches `release-published` to `sunshade-docs`, which recompiles within
+minutes. Repos without any release are documented as `v0.0.0-unreleased` from
+the default branch HEAD, refreshed by the weekly Monday sweep.
+
+Copy `scripts/ship-release.mjs` from `sunshade-docs` into your repo's `scripts/`
+folder if it is not already there.
+
+## What you must NOT do
+
+- Do not add documentation workflows, webhooks, or `repository_dispatch`
+  triggers to product repos.
+- Do not hand-write API route tables, RPC inventories, or env var tables in
+  narrative docs. They drift. The compiler generates them from source.
+- Do not create `supabase/migrations/*.sql` outside `sunshade-db-platform`.
