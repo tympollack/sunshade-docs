@@ -96,7 +96,7 @@ export function BinderVerifier() {
       (doc) =>
         doc.slug.toLowerCase().includes(query) ||
         doc.title.toLowerCase().includes(query) ||
-        (doc.tag ?? '').toLowerCase().includes(query)
+        (doc.tag || 'unreleased').toLowerCase().includes(query)
     );
   }, [index, ledgerFilter]);
 
@@ -128,7 +128,7 @@ export function BinderVerifier() {
           type="button"
           onClick={() => void loadBinderIndex()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors self-start cursor-pointer disabled:opacity-60"
+          className="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors self-start cursor-pointer disabled:opacity-60"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Refresh Live Ledger</span>
@@ -246,7 +246,7 @@ export function BinderVerifier() {
       )}
 
       {index && (
-        <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 p-6 space-y-4">
+        <section className="no-print rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 p-6 space-y-4">
           <div className="flex items-center gap-2">
             <FileSearch className="w-4 h-4 text-neutral-500" aria-hidden="true" />
             <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
@@ -328,12 +328,12 @@ export function BinderVerifier() {
               placeholder="Filter by title, slug, or version..."
               value={ledgerFilter}
               onChange={(e) => setLedgerFilter(e.target.value)}
-              className="w-full sm:w-72 px-3 py-2 rounded-lg text-xs border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950"
+              className="no-print w-full sm:w-72 px-3 py-2 rounded-lg text-xs border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950"
             />
           </div>
 
           <div className="overflow-x-auto -mx-6 px-6">
-            <table className="w-full text-left text-xs border-collapse table-fixed">
+            <table className="w-full min-w-[760px] text-left text-xs border-collapse table-fixed">
               <thead>
                 <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500">
                   <th className="py-2 pr-4 font-semibold w-[38%]">Document</th>
@@ -357,7 +357,10 @@ export function BinderVerifier() {
                     </td>
                     <td className="py-2.5 pr-4 whitespace-nowrap">
                       {doc.tag && !doc.tag.endsWith('unreleased') ? (
-                        <span className="inline-block px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                        <span
+                          title={doc.tag}
+                          className="inline-block max-w-full truncate align-middle px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] font-medium text-neutral-700 dark:text-neutral-300"
+                        >
                           {doc.tag}
                         </span>
                       ) : (
