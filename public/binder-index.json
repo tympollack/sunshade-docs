@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T16:11:32.946Z",
+  "generatedAt": "2026-11-30T18:02:25.739Z",
   "baseUrl": "https://docs.sunshade.icu",
   "portalRepo": "tympollack/sunshade-docs",
-  "portalCommit": "430b5ad053226f6deaa4cfecf8d20a4062b9f1a0",
-  "shortPortalCommit": "430b5ad",
+  "portalCommit": "e431ffedb03a06a1aebbad8d0f0a294b5227a3f0",
+  "shortPortalCommit": "e431ffe",
   "manifestLastPrintedAt": "2026-11-19T15:52:43.671Z",
   "manifestLastPrintedCommit": "6ea8ee085a107c822255c6646398b2f2705d931c",
   "documentCount": 70,
@@ -18,7 +18,8 @@
       "commit": "a7732bd6eddd8c8800332b8fe553ebc3fd988cb5",
       "shortCommit": "a7732bd",
       "committedAt": "2026-11-21T18:51:23Z",
-      "sourceRepo": "tympollack/avatar-studio"
+      "sourceRepo": "tympollack/avatar-studio",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/cozy/agents": {
       "slug": "/docs/apps/cozy/agents",
@@ -29,7 +30,8 @@
       "commit": "80706c58f304203252650e0f13b123a9b628edf1",
       "shortCommit": "80706c5",
       "committedAt": "2026-11-21T19:05:56Z",
-      "sourceRepo": "tympollack/cozy"
+      "sourceRepo": "tympollack/cozy",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/cozy/api-reference": {
       "slug": "/docs/apps/cozy/api-reference",
@@ -40,7 +42,8 @@
       "commit": "80706c58f304203252650e0f13b123a9b628edf1",
       "shortCommit": "80706c5",
       "committedAt": "2026-11-21T19:05:56Z",
-      "sourceRepo": "tympollack/cozy"
+      "sourceRepo": "tympollack/cozy",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/cozy": {
       "slug": "/docs/apps/cozy",
@@ -51,7 +54,8 @@
       "commit": "80706c58f304203252650e0f13b123a9b628edf1",
       "shortCommit": "80706c5",
       "committedAt": "2026-11-21T19:05:56Z",
-      "sourceRepo": "tympollack/cozy"
+      "sourceRepo": "tympollack/cozy",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/cozy/readme": {
       "slug": "/docs/apps/cozy/readme",
@@ -62,7 +66,8 @@
       "commit": "80706c58f304203252650e0f13b123a9b628edf1",
       "shortCommit": "80706c5",
       "committedAt": "2026-11-21T19:05:56Z",
-      "sourceRepo": "tympollack/cozy"
+      "sourceRepo": "tympollack/cozy",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse/agents": {
       "slug": "/docs/apps/critterverse/agents",
@@ -73,7 +78,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse/api-reference": {
       "slug": "/docs/apps/critterverse/api-reference",
@@ -84,7 +90,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse/architecture": {
       "slug": "/docs/apps/critterverse/architecture",
@@ -95,7 +102,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse/critterverse_implementation_plan_v0.3": {
       "slug": "/docs/apps/critterverse/critterverse_implementation_plan_v0.3",
@@ -106,7 +114,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse/deployment-checklist": {
       "slug": "/docs/apps/critterverse/deployment-checklist",
@@ -117,7 +126,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse": {
       "slug": "/docs/apps/critterverse",
@@ -128,7 +138,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/critterverse/readme": {
       "slug": "/docs/apps/critterverse/readme",
@@ -139,7 +150,8 @@
       "commit": "2993ea9196b8f069b756f4933238b2e5432c3d63",
       "shortCommit": "2993ea9",
       "committedAt": "2026-11-21T18:51:48Z",
-      "sourceRepo": "tympollack/critterverse"
+      "sourceRepo": "tympollack/critterverse",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/dart-up-client/environment": {
       "slug": "/docs/apps/dart-up-client/environment",
@@ -150,7 +162,8 @@
       "commit": "6dc6f4ed618b35af3a5f01999e7fb05da9eb5cce",
       "shortCommit": "6dc6f4e",
       "committedAt": "2026-11-21T20:38:24Z",
-      "sourceRepo": "tympollack/dart-up-client"
+      "sourceRepo": "tympollack/dart-up-client",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/dart-up-client": {
       "slug": "/docs/apps/dart-up-client",
@@ -161,7 +174,8 @@
       "commit": "6dc6f4ed618b35af3a5f01999e7fb05da9eb5cce",
       "shortCommit": "6dc6f4e",
       "committedAt": "2026-11-21T20:38:24Z",
-      "sourceRepo": "tympollack/dart-up-client"
+      "sourceRepo": "tympollack/dart-up-client",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/dart-up-client/readme": {
       "slug": "/docs/apps/dart-up-client/readme",
@@ -172,7 +186,8 @@
       "commit": "6dc6f4ed618b35af3a5f01999e7fb05da9eb5cce",
       "shortCommit": "6dc6f4e",
       "committedAt": "2026-11-21T20:38:24Z",
-      "sourceRepo": "tympollack/dart-up-client"
+      "sourceRepo": "tympollack/dart-up-client",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/finger-fever": {
       "slug": "/docs/apps/finger-fever",
@@ -183,7 +198,8 @@
       "commit": "7b70e4bf8a4e21d9a0e21b0e4426a9b39a707b74",
       "shortCommit": "7b70e4b",
       "committedAt": "2026-11-21T18:51:44Z",
-      "sourceRepo": "tympollack/finger-fever"
+      "sourceRepo": "tympollack/finger-fever",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/finger-fever/readme": {
       "slug": "/docs/apps/finger-fever/readme",
@@ -194,7 +210,8 @@
       "commit": "7b70e4bf8a4e21d9a0e21b0e4426a9b39a707b74",
       "shortCommit": "7b70e4b",
       "committedAt": "2026-11-21T18:51:44Z",
-      "sourceRepo": "tympollack/finger-fever"
+      "sourceRepo": "tympollack/finger-fever",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/hub-admin-gateway/api-reference": {
       "slug": "/docs/apps/hub-admin-gateway/api-reference",
@@ -205,7 +222,8 @@
       "commit": "b45a3fee77fddf28f0f032c835cb08da5f7e779f",
       "shortCommit": "b45a3fe",
       "committedAt": "2026-11-26T22:36:08Z",
-      "sourceRepo": "tympollack/hub-admin-gateway"
+      "sourceRepo": "tympollack/hub-admin-gateway",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/hub-admin-gateway": {
       "slug": "/docs/apps/hub-admin-gateway",
@@ -216,7 +234,8 @@
       "commit": "b45a3fee77fddf28f0f032c835cb08da5f7e779f",
       "shortCommit": "b45a3fe",
       "committedAt": "2026-11-26T22:36:08Z",
-      "sourceRepo": "tympollack/hub-admin-gateway"
+      "sourceRepo": "tympollack/hub-admin-gateway",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/lexshade": {
       "slug": "/docs/apps/lexshade",
@@ -227,7 +246,8 @@
       "commit": "8ef51a8c0c2a8398e4b986e533b4ee33582cdafa",
       "shortCommit": "8ef51a8",
       "committedAt": "2026-11-21T18:51:32Z",
-      "sourceRepo": "tympollack/lexshade"
+      "sourceRepo": "tympollack/lexshade",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/lexshade/readme": {
       "slug": "/docs/apps/lexshade/readme",
@@ -238,7 +258,8 @@
       "commit": "8ef51a8c0c2a8398e4b986e533b4ee33582cdafa",
       "shortCommit": "8ef51a8",
       "committedAt": "2026-11-21T18:51:32Z",
-      "sourceRepo": "tympollack/lexshade"
+      "sourceRepo": "tympollack/lexshade",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/lexshade/schema-reference": {
       "slug": "/docs/apps/lexshade/schema-reference",
@@ -249,7 +270,8 @@
       "commit": "8ef51a8c0c2a8398e4b986e533b4ee33582cdafa",
       "shortCommit": "8ef51a8",
       "committedAt": "2026-11-21T18:51:32Z",
-      "sourceRepo": "tympollack/lexshade"
+      "sourceRepo": "tympollack/lexshade",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/madeintheshade": {
       "slug": "/docs/apps/madeintheshade",
@@ -260,7 +282,8 @@
       "commit": "e0c01541eb29a6e4f1bf7b7ec5bccba070a406ec",
       "shortCommit": "e0c0154",
       "committedAt": "2026-11-21T18:51:19Z",
-      "sourceRepo": "tympollack/madeintheshade"
+      "sourceRepo": "tympollack/madeintheshade",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/madeintheshade/readme": {
       "slug": "/docs/apps/madeintheshade/readme",
@@ -271,7 +294,8 @@
       "commit": "e0c01541eb29a6e4f1bf7b7ec5bccba070a406ec",
       "shortCommit": "e0c0154",
       "committedAt": "2026-11-21T18:51:19Z",
-      "sourceRepo": "tympollack/madeintheshade"
+      "sourceRepo": "tympollack/madeintheshade",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/patchwork/agents": {
       "slug": "/docs/apps/patchwork/agents",
@@ -282,7 +306,8 @@
       "commit": "93b5522f78fe9086d805eadcd495cb3c900b33b0",
       "shortCommit": "93b5522",
       "committedAt": "2026-11-21T18:51:11Z",
-      "sourceRepo": "tympollack/patchwork"
+      "sourceRepo": "tympollack/patchwork",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/patchwork/environment": {
       "slug": "/docs/apps/patchwork/environment",
@@ -293,7 +318,8 @@
       "commit": "93b5522f78fe9086d805eadcd495cb3c900b33b0",
       "shortCommit": "93b5522",
       "committedAt": "2026-11-21T18:51:11Z",
-      "sourceRepo": "tympollack/patchwork"
+      "sourceRepo": "tympollack/patchwork",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/patchwork": {
       "slug": "/docs/apps/patchwork",
@@ -304,7 +330,8 @@
       "commit": "93b5522f78fe9086d805eadcd495cb3c900b33b0",
       "shortCommit": "93b5522",
       "committedAt": "2026-11-21T18:51:11Z",
-      "sourceRepo": "tympollack/patchwork"
+      "sourceRepo": "tympollack/patchwork",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/patchwork/readme": {
       "slug": "/docs/apps/patchwork/readme",
@@ -315,7 +342,8 @@
       "commit": "93b5522f78fe9086d805eadcd495cb3c900b33b0",
       "shortCommit": "93b5522",
       "committedAt": "2026-11-21T18:51:11Z",
-      "sourceRepo": "tympollack/patchwork"
+      "sourceRepo": "tympollack/patchwork",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/pocket-pitch": {
       "slug": "/docs/apps/pocket-pitch",
@@ -326,7 +354,8 @@
       "commit": "6faf26005ce65329eafd5b9684d405997d0b58e5",
       "shortCommit": "6faf260",
       "committedAt": "2026-11-26T19:33:22Z",
-      "sourceRepo": "tympollack/pocket-pitch"
+      "sourceRepo": "tympollack/pocket-pitch",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/pocket-pitch/readme": {
       "slug": "/docs/apps/pocket-pitch/readme",
@@ -337,7 +366,8 @@
       "commit": "6faf26005ce65329eafd5b9684d405997d0b58e5",
       "shortCommit": "6faf260",
       "committedAt": "2026-11-26T19:33:22Z",
-      "sourceRepo": "tympollack/pocket-pitch"
+      "sourceRepo": "tympollack/pocket-pitch",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/puk-huk/environment": {
       "slug": "/docs/apps/puk-huk/environment",
@@ -348,7 +378,8 @@
       "commit": "6c0511f02a51384558d3ca5855e35abff5b0b4ac",
       "shortCommit": "6c0511f",
       "committedAt": "2026-11-21T18:51:36Z",
-      "sourceRepo": "tympollack/puk-huk"
+      "sourceRepo": "tympollack/puk-huk",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/puk-huk/FIRESTORE_SCHEMA": {
       "slug": "/docs/apps/puk-huk/FIRESTORE_SCHEMA",
@@ -359,7 +390,8 @@
       "commit": "6c0511f02a51384558d3ca5855e35abff5b0b4ac",
       "shortCommit": "6c0511f",
       "committedAt": "2026-11-21T18:51:36Z",
-      "sourceRepo": "tympollack/puk-huk"
+      "sourceRepo": "tympollack/puk-huk",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/puk-huk": {
       "slug": "/docs/apps/puk-huk",
@@ -370,7 +402,8 @@
       "commit": "6c0511f02a51384558d3ca5855e35abff5b0b4ac",
       "shortCommit": "6c0511f",
       "committedAt": "2026-11-21T18:51:36Z",
-      "sourceRepo": "tympollack/puk-huk"
+      "sourceRepo": "tympollack/puk-huk",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/puk-huk/readme": {
       "slug": "/docs/apps/puk-huk/readme",
@@ -381,7 +414,8 @@
       "commit": "6c0511f02a51384558d3ca5855e35abff5b0b4ac",
       "shortCommit": "6c0511f",
       "committedAt": "2026-11-21T18:51:36Z",
-      "sourceRepo": "tympollack/puk-huk"
+      "sourceRepo": "tympollack/puk-huk",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/pym-energy-triage": {
       "slug": "/docs/apps/pym-energy-triage",
@@ -392,7 +426,8 @@
       "commit": "2cc0cd31bbb8137908fdab6d375ee67b5bb65922",
       "shortCommit": "2cc0cd3",
       "committedAt": "2026-10-05T18:13:48Z",
-      "sourceRepo": "tympollack/pym-energy-triage"
+      "sourceRepo": "tympollack/pym-energy-triage",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/second-wind-a-new-war/environment": {
       "slug": "/docs/apps/second-wind-a-new-war/environment",
@@ -403,7 +438,8 @@
       "commit": "8384350d18b2f200f3eca975d8d3e9eed951178b",
       "shortCommit": "8384350",
       "committedAt": "2026-10-17T00:15:22Z",
-      "sourceRepo": "tympollack/second-wind-a-new-war"
+      "sourceRepo": "tympollack/second-wind-a-new-war",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/second-wind-a-new-war": {
       "slug": "/docs/apps/second-wind-a-new-war",
@@ -414,7 +450,8 @@
       "commit": "8384350d18b2f200f3eca975d8d3e9eed951178b",
       "shortCommit": "8384350",
       "committedAt": "2026-10-17T00:15:22Z",
-      "sourceRepo": "tympollack/second-wind-a-new-war"
+      "sourceRepo": "tympollack/second-wind-a-new-war",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-db-platform": {
       "slug": "/docs/apps/sunshade-db-platform",
@@ -425,7 +462,8 @@
       "commit": "0bf0a3fe2df182e8788c6ce7ebddc07a40fb9535",
       "shortCommit": "0bf0a3f",
       "committedAt": "2026-11-26T22:38:26Z",
-      "sourceRepo": "tympollack/sunshade-db-platform"
+      "sourceRepo": "tympollack/sunshade-db-platform",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-db-platform/schema-reference": {
       "slug": "/docs/apps/sunshade-db-platform/schema-reference",
@@ -436,7 +474,8 @@
       "commit": "0bf0a3fe2df182e8788c6ce7ebddc07a40fb9535",
       "shortCommit": "0bf0a3f",
       "committedAt": "2026-11-26T22:38:26Z",
-      "sourceRepo": "tympollack/sunshade-db-platform"
+      "sourceRepo": "tympollack/sunshade-db-platform",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-hub-ui": {
       "slug": "/docs/apps/sunshade-hub-ui",
@@ -447,7 +486,8 @@
       "commit": "840d6ce4c3588e497525b74abad3823c37c606e4",
       "shortCommit": "840d6ce",
       "committedAt": "2026-11-26T22:34:22Z",
-      "sourceRepo": "tympollack/sunshade-hub-ui"
+      "sourceRepo": "tympollack/sunshade-hub-ui",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-hub-ui/packages-reference": {
       "slug": "/docs/apps/sunshade-hub-ui/packages-reference",
@@ -458,7 +498,8 @@
       "commit": "840d6ce4c3588e497525b74abad3823c37c606e4",
       "shortCommit": "840d6ce",
       "committedAt": "2026-11-26T22:34:22Z",
-      "sourceRepo": "tympollack/sunshade-hub-ui"
+      "sourceRepo": "tympollack/sunshade-hub-ui",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-hub-ui/readme": {
       "slug": "/docs/apps/sunshade-hub-ui/readme",
@@ -469,7 +510,8 @@
       "commit": "840d6ce4c3588e497525b74abad3823c37c606e4",
       "shortCommit": "840d6ce",
       "committedAt": "2026-11-26T22:34:22Z",
-      "sourceRepo": "tympollack/sunshade-hub-ui"
+      "sourceRepo": "tympollack/sunshade-hub-ui",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-learn/environment": {
       "slug": "/docs/apps/sunshade-learn/environment",
@@ -480,7 +522,8 @@
       "commit": "5598d5e84b82f379277af9af67a7efad0401a903",
       "shortCommit": "5598d5e",
       "committedAt": "2026-11-21T09:37:52Z",
-      "sourceRepo": "tympollack/sunshade-learn"
+      "sourceRepo": "tympollack/sunshade-learn",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-learn": {
       "slug": "/docs/apps/sunshade-learn",
@@ -491,7 +534,8 @@
       "commit": "5598d5e84b82f379277af9af67a7efad0401a903",
       "shortCommit": "5598d5e",
       "committedAt": "2026-11-21T09:37:52Z",
-      "sourceRepo": "tympollack/sunshade-learn"
+      "sourceRepo": "tympollack/sunshade-learn",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-links": {
       "slug": "/docs/apps/sunshade-links",
@@ -502,7 +546,8 @@
       "commit": "80e389bc2e58327c15e2b5f324ed2292354b202b",
       "shortCommit": "80e389b",
       "committedAt": "2026-11-15T02:02:29Z",
-      "sourceRepo": "tympollack/sunshade-links"
+      "sourceRepo": "tympollack/sunshade-links",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-links/packages-reference": {
       "slug": "/docs/apps/sunshade-links/packages-reference",
@@ -513,7 +558,8 @@
       "commit": "80e389bc2e58327c15e2b5f324ed2292354b202b",
       "shortCommit": "80e389b",
       "committedAt": "2026-11-15T02:02:29Z",
-      "sourceRepo": "tympollack/sunshade-links"
+      "sourceRepo": "tympollack/sunshade-links",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-packages": {
       "slug": "/docs/apps/sunshade-packages",
@@ -524,7 +570,8 @@
       "commit": "9cbae192071405b048572272b4db635cc8e6a54c",
       "shortCommit": "9cbae19",
       "committedAt": "2026-11-28T13:51:47Z",
-      "sourceRepo": "tympollack/sunshade-packages"
+      "sourceRepo": "tympollack/sunshade-packages",
+      "tag": "@digitalcanopy/ui@0.2.0"
     },
     "/docs/apps/sunshade-packages/packages-reference": {
       "slug": "/docs/apps/sunshade-packages/packages-reference",
@@ -535,7 +582,8 @@
       "commit": "9cbae192071405b048572272b4db635cc8e6a54c",
       "shortCommit": "9cbae19",
       "committedAt": "2026-11-28T13:51:47Z",
-      "sourceRepo": "tympollack/sunshade-packages"
+      "sourceRepo": "tympollack/sunshade-packages",
+      "tag": "@digitalcanopy/ui@0.2.0"
     },
     "/docs/apps/sunshade-packages/readme": {
       "slug": "/docs/apps/sunshade-packages/readme",
@@ -546,7 +594,8 @@
       "commit": "9cbae192071405b048572272b4db635cc8e6a54c",
       "shortCommit": "9cbae19",
       "committedAt": "2026-11-28T13:51:47Z",
-      "sourceRepo": "tympollack/sunshade-packages"
+      "sourceRepo": "tympollack/sunshade-packages",
+      "tag": "@digitalcanopy/ui@0.2.0"
     },
     "/docs/apps/sunshade-syndication/contributing": {
       "slug": "/docs/apps/sunshade-syndication/contributing",
@@ -557,7 +606,8 @@
       "commit": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
       "shortCommit": "d1dc63a",
       "committedAt": "2026-11-24T21:11:34Z",
-      "sourceRepo": "tympollack/sunshade-syndication"
+      "sourceRepo": "tympollack/sunshade-syndication",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-syndication/environment": {
       "slug": "/docs/apps/sunshade-syndication/environment",
@@ -568,7 +618,8 @@
       "commit": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
       "shortCommit": "d1dc63a",
       "committedAt": "2026-11-24T21:11:34Z",
-      "sourceRepo": "tympollack/sunshade-syndication"
+      "sourceRepo": "tympollack/sunshade-syndication",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-syndication": {
       "slug": "/docs/apps/sunshade-syndication",
@@ -579,7 +630,8 @@
       "commit": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
       "shortCommit": "d1dc63a",
       "committedAt": "2026-11-24T21:11:34Z",
-      "sourceRepo": "tympollack/sunshade-syndication"
+      "sourceRepo": "tympollack/sunshade-syndication",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-syndication/packages-reference": {
       "slug": "/docs/apps/sunshade-syndication/packages-reference",
@@ -590,7 +642,8 @@
       "commit": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
       "shortCommit": "d1dc63a",
       "committedAt": "2026-11-24T21:11:34Z",
-      "sourceRepo": "tympollack/sunshade-syndication"
+      "sourceRepo": "tympollack/sunshade-syndication",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker/agents": {
       "slug": "/docs/apps/sunshade-tracker/agents",
@@ -601,7 +654,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker/api-reference": {
       "slug": "/docs/apps/sunshade-tracker/api-reference",
@@ -612,7 +666,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker/architecture": {
       "slug": "/docs/apps/sunshade-tracker/architecture",
@@ -623,7 +678,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker/environment": {
       "slug": "/docs/apps/sunshade-tracker/environment",
@@ -634,7 +690,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker": {
       "slug": "/docs/apps/sunshade-tracker",
@@ -645,7 +702,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker/readme": {
       "slug": "/docs/apps/sunshade-tracker/readme",
@@ -656,7 +714,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/sunshade-tracker/setup": {
       "slug": "/docs/apps/sunshade-tracker/setup",
@@ -667,7 +726,8 @@
       "commit": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
       "shortCommit": "b4450c8",
       "committedAt": "2026-11-28T19:16:10Z",
-      "sourceRepo": "tympollack/sunshade-tracker"
+      "sourceRepo": "tympollack/sunshade-tracker",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/valerie/agents": {
       "slug": "/docs/apps/valerie/agents",
@@ -678,7 +738,8 @@
       "commit": "96c03b51cc3108b3a2b6893504da4d5badf10dd7",
       "shortCommit": "96c03b5",
       "committedAt": "2026-11-26T22:32:36Z",
-      "sourceRepo": "tympollack/valerie"
+      "sourceRepo": "tympollack/valerie",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/valerie/api-reference": {
       "slug": "/docs/apps/valerie/api-reference",
@@ -689,7 +750,8 @@
       "commit": "96c03b51cc3108b3a2b6893504da4d5badf10dd7",
       "shortCommit": "96c03b5",
       "committedAt": "2026-11-26T22:32:36Z",
-      "sourceRepo": "tympollack/valerie"
+      "sourceRepo": "tympollack/valerie",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/valerie": {
       "slug": "/docs/apps/valerie",
@@ -700,7 +762,8 @@
       "commit": "96c03b51cc3108b3a2b6893504da4d5badf10dd7",
       "shortCommit": "96c03b5",
       "committedAt": "2026-11-26T22:32:36Z",
-      "sourceRepo": "tympollack/valerie"
+      "sourceRepo": "tympollack/valerie",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs/apps/valerie/readme": {
       "slug": "/docs/apps/valerie/readme",
@@ -711,7 +774,8 @@
       "commit": "96c03b51cc3108b3a2b6893504da4d5badf10dd7",
       "shortCommit": "96c03b5",
       "committedAt": "2026-11-26T22:32:36Z",
-      "sourceRepo": "tympollack/valerie"
+      "sourceRepo": "tympollack/valerie",
+      "tag": "v0.0.0-unreleased"
     },
     "/docs": {
       "slug": "/docs",
@@ -722,7 +786,8 @@
       "commit": "a7b7fcc9bb8efb8a506b80f85550604525963bd0",
       "shortCommit": "a7b7fcc",
       "committedAt": "2026-11-18T11:41:20-05:00",
-      "sourceRepo": "sunshade-docs"
+      "sourceRepo": "sunshade-docs",
+      "tag": null
     },
     "/docs/shared-architecture/auth-sso": {
       "slug": "/docs/shared-architecture/auth-sso",
@@ -733,7 +798,8 @@
       "commit": "a7b7fcc9bb8efb8a506b80f85550604525963bd0",
       "shortCommit": "a7b7fcc",
       "committedAt": "2026-11-18T11:41:20-05:00",
-      "sourceRepo": "sunshade-docs"
+      "sourceRepo": "sunshade-docs",
+      "tag": null
     },
     "/docs/shared-architecture/database-boundaries": {
       "slug": "/docs/shared-architecture/database-boundaries",
@@ -744,7 +810,8 @@
       "commit": "a7b7fcc9bb8efb8a506b80f85550604525963bd0",
       "shortCommit": "a7b7fcc",
       "committedAt": "2026-11-18T11:41:20-05:00",
-      "sourceRepo": "sunshade-docs"
+      "sourceRepo": "sunshade-docs",
+      "tag": null
     },
     "/docs/shared-architecture": {
       "slug": "/docs/shared-architecture",
@@ -755,7 +822,8 @@
       "commit": "a7b7fcc9bb8efb8a506b80f85550604525963bd0",
       "shortCommit": "a7b7fcc",
       "committedAt": "2026-11-18T11:41:20-05:00",
-      "sourceRepo": "sunshade-docs"
+      "sourceRepo": "sunshade-docs",
+      "tag": null
     },
     "/docs/shared-architecture/new-repo-checklist": {
       "slug": "/docs/shared-architecture/new-repo-checklist",
@@ -763,10 +831,11 @@
       "title": "New Repo Documentation Checklist",
       "sha256": "d3d916edc23167f575bcc02b3ff046a885739537066038feb5305b8740713fb1",
       "shortHash": "d3d916edc231",
-      "commit": "430b5ad053226f6deaa4cfecf8d20a4062b9f1a0",
-      "shortCommit": "430b5ad",
-      "committedAt": "2026-11-19T14:58:39-05:00",
-      "sourceRepo": "sunshade-docs"
+      "commit": "e431ffedb03a06a1aebbad8d0f0a294b5227a3f0",
+      "shortCommit": "e431ffe",
+      "committedAt": "2026-11-30T11:13:23-05:00",
+      "sourceRepo": "sunshade-docs",
+      "tag": null
     },
     "/docs/whats-new/2026-11-30": {
       "slug": "/docs/whats-new/2026-11-30",
@@ -774,10 +843,11 @@
       "title": "What",
       "sha256": "e49b4879d86334bf16874e711f38401a6d650c91418d61756cb51d725cf1410b",
       "shortHash": "e49b4879d863",
-      "commit": "430b5ad053226f6deaa4cfecf8d20a4062b9f1a0",
-      "shortCommit": "430b5ad",
-      "committedAt": "2026-11-19T14:58:39-05:00",
-      "sourceRepo": "sunshade-docs"
+      "commit": "e431ffedb03a06a1aebbad8d0f0a294b5227a3f0",
+      "shortCommit": "e431ffe",
+      "committedAt": "2026-11-30T11:13:23-05:00",
+      "sourceRepo": "sunshade-docs",
+      "tag": null
     }
   }
 }

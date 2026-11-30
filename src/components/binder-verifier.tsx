@@ -18,6 +18,17 @@ import {
   verifyPrintedStamp,
 } from '@/lib/binder';
 
+function formatCompactDate(isoString: string | null | undefined): string {
+  if (!isoString) return '—';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return '—';
+  const month = date.toLocaleString('en', { month: 'short', timeZone: 'UTC' });
+  const day = date.getUTCDate();
+  const hours = String(date.getUTCHours()).padStart(2, '0');
+  const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+  return `${month} ${day}, ${hours}:${minutes}`;
+}
+
 export function BinderVerifier() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -74,10 +85,20 @@ export function BinderVerifier() {
     });
   }, [index, slugParam, hashParam, commitParam, tsParam, versionParam]);
 
+  const [ledgerFilter, setLedgerFilter] = useState('');
+
   const sortedDocuments = useMemo(() => {
     if (!index) return [];
-    return Object.values(index.documents).sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
-  }, [index]);
+    const all = Object.values(index.documents).sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
+    const query = ledgerFilter.trim().toLowerCase();
+    if (!query) return all;
+    return all.filter(
+      (doc) =>
+        doc.slug.toLowerCase().includes(query) ||
+        doc.title.toLowerCase().includes(query) ||
+        (doc.tag ?? '').toLowerCase().includes(query)
+    );
+  }, [index, ledgerFilter]);
 
   function handleManualSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -89,7 +110,7 @@ export function BinderVerifier() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 py-12 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-6">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
@@ -289,7 +310,7 @@ export function BinderVerifier() {
 
       {index && (
         <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
                 Live Indexed Living Binder Ledger ({index.documentCount})
@@ -302,32 +323,53 @@ export function BinderVerifier() {
                 )}
               </p>
             </div>
+            <input
+              type="search"
+              placeholder="Filter by title, slug, or version..."
+              value={ledgerFilter}
+              onChange={(e) => setLedgerFilter(e.target.value)}
+              className="w-full sm:w-72 px-3 py-2 rounded-lg text-xs border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950"
+            />
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto -mx-6 px-6">
+            <table className="w-full text-left text-xs border-collapse table-fixed">
               <thead>
                 <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500">
-                  <th className="py-2 pr-4 font-semibold">Document</th>
-                  <th className="py-2 pr-4 font-semibold">Commit</th>
-                  <th className="py-2 pr-4 font-semibold">Content Hash</th>
-                  <th className="py-2 pr-4 font-semibold">Updated</th>
-                  <th className="py-2 font-semibold text-right">Actions</th>
+                  <th className="py-2 pr-4 font-semibold w-[38%]">Document</th>
+                  <th className="py-2 pr-4 font-semibold w-[12%]">Version</th>
+                  <th className="py-2 pr-4 font-semibold w-[11%]">Commit</th>
+                  <th className="py-2 pr-4 font-semibold w-[15%]">Content Hash</th>
+                  <th className="py-2 pr-4 font-semibold w-[14%]">Updated (UTC)</th>
+                  <th className="py-2 font-semibold text-right w-[10%]">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/70">
                 {sortedDocuments.map((doc) => (
-                  <tr key={doc.slug}>
-                    <td className="py-2.5 pr-4">
-                      <div className="font-medium text-neutral-900 dark:text-neutral-100">
+                  <tr key={doc.slug} className="align-top">
+                    <td className="py-2.5 pr-4 min-w-0">
+                      <div className="font-medium text-neutral-900 dark:text-neutral-100 truncate" title={doc.title}>
                         {doc.title}
                       </div>
-                      <div className="font-mono text-[11px] text-neutral-500">{doc.slug}</div>
+                      <div className="font-mono text-[11px] text-neutral-500 truncate" title={doc.slug}>
+                        {doc.slug}
+                      </div>
                     </td>
-                    <td className="py-2.5 pr-4 font-mono">{doc.shortCommit}</td>
-                    <td className="py-2.5 pr-4 font-mono">{doc.shortHash}</td>
-                    <td className="py-2.5 pr-4 text-neutral-600 dark:text-neutral-400">
-                      {formatUtcDateTime(doc.committedAt)}
+                    <td className="py-2.5 pr-4 whitespace-nowrap">
+                      {doc.tag && !doc.tag.endsWith('unreleased') ? (
+                        <span className="inline-block px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                          {doc.tag}
+                        </span>
+                      ) : (
+                        <span className="text-neutral-400 dark:text-neutral-600" title="No release tag — documented at default-branch HEAD">
+                          unreleased
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2.5 pr-4 font-mono whitespace-nowrap">{doc.shortCommit}</td>
+                    <td className="py-2.5 pr-4 font-mono whitespace-nowrap">{doc.shortHash}</td>
+                    <td className="py-2.5 pr-4 whitespace-nowrap text-neutral-600 dark:text-neutral-400">
+                      {formatCompactDate(doc.committedAt)}
                     </td>
                     <td className="py-2.5 text-right whitespace-nowrap space-x-3">
                       <Link
@@ -345,6 +387,13 @@ export function BinderVerifier() {
                     </td>
                   </tr>
                 ))}
+                {sortedDocuments.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-6 text-center text-neutral-500">
+                      No documents match this filter.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>

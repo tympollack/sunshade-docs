@@ -33,6 +33,7 @@ export function generateBinderIndex({
       shortCommit: record.shortCommit,
       committedAt: record.committedAt,
       sourceRepo: record.sourceRepo,
+      tag: record.tag ?? null,
     };
   }
 
