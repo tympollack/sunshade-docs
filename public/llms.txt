@@ -12,7 +12,7 @@
 ## Registered Applications
 
 - [Avatar Studio](https://docs.sunshade.icu/avatar-studio/llms-full.txt): Plain-language product brief and system boundaries for avatar-studio.
-- [Cozy](https://docs.sunshade.icu/cozy/llms-full.txt): Plain-language product brief and system boundaries for cozy.
+- [Cozy](https://docs.sunshade.icu/cozy/llms-full.txt): Plain-language overview of the Cozy progressive web app, its domains, capabilities, and integrations.
 - [Critterverse](https://docs.sunshade.icu/critterverse/llms-full.txt): Plain-language product brief and system boundaries for critterverse.
 - [Dart-Up](https://docs.sunshade.icu/dart-up-client/llms-full.txt): Plain-language product brief and system boundaries for dart-up.
 - [Finger Fever](https://docs.sunshade.icu/finger-fever/llms-full.txt): Plain-language product brief and system boundaries for finger-fever.
@@ -28,10 +28,10 @@
 - [SunShade Hub](https://docs.sunshade.icu/sunshade-hub-ui/llms-full.txt): Plain-language product brief and system boundaries for sunshade-hub-ui.
 - [SunShade Learn](https://docs.sunshade.icu/sunshade-learn/llms-full.txt): Documentation for SunShade Learn.
 - [SunShade Links](https://docs.sunshade.icu/sunshade-links/llms-full.txt): Documentation for SunShade Links.
-- [SunShade Packages (@digitalcanopy/ui@0.2.0)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
+- [SunShade Packages (@digitalcanopy/ui@0.4.0)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
 - [SunShade Syndication](https://docs.sunshade.icu/sunshade-syndication/llms-full.txt): Plain-language product brief and system boundaries for sunshade-syndication.
 - [SunShade Tracker](https://docs.sunshade.icu/sunshade-tracker/llms-full.txt): Plain-language overview of SunShade Tracker, its hostnames, capabilities, and ecosystem relationships.
-- [Valerie (The Votary)](https://docs.sunshade.icu/valerie/llms-full.txt): Plain-language product brief and system boundaries for valerie.
+- [Valerie (The Votary)](https://docs.sunshade.icu/valerie/llms-full.txt): The civic consensus engine of SunShade Systems. Valerie polls verified humans on live civic questions and compiles cross-spectrum agreement into public decrees.
 
 ## Instructions for AI Agents
 

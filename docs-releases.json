@@ -7,7 +7,7 @@
   },
   "cozy": {
     "tag": "v0.0.0-unreleased",
-    "sha": "80706c58f304203252650e0f13b123a9b628edf1",
+    "sha": "60b4a1300058a4f5668b8a7ac203b2b3109a63e9",
     "released_at": null
   },
   "critterverse": {
@@ -27,7 +27,7 @@
   },
   "hub-admin-gateway": {
     "tag": "v0.0.0-unreleased",
-    "sha": "b45a3fee77fddf28f0f032c835cb08da5f7e779f",
+    "sha": "493f8d693597601a6649207bf67b8adef4efdccc",
     "released_at": null
   },
   "lexshade": {
@@ -37,7 +37,7 @@
   },
   "madeintheshade": {
     "tag": "v0.0.0-unreleased",
-    "sha": "e0c01541eb29a6e4f1bf7b7ec5bccba070a406ec",
+    "sha": "ca82e06275a8ddb4ffda22811d3828ae3d7b0004",
     "released_at": null
   },
   "patchwork": {
@@ -67,17 +67,17 @@
   },
   "sunshade-db-platform": {
     "tag": "v0.0.0-unreleased",
-    "sha": "0bf0a3fe2df182e8788c6ce7ebddc07a40fb9535",
+    "sha": "e94adc1d90e64b2240a5e011f06ca1934f448993",
     "released_at": null
   },
   "sunshade-hub-ui": {
     "tag": "v0.0.0-unreleased",
-    "sha": "840d6ce4c3588e497525b74abad3823c37c606e4",
+    "sha": "218ef96e3b6ee94919f8db831d1f727e395815f8",
     "released_at": null
   },
   "sunshade-learn": {
     "tag": "v0.0.0-unreleased",
-    "sha": "5598d5e84b82f379277af9af67a7efad0401a903",
+    "sha": "bf6820f97f5b1754878593468397b0c4c793d481",
     "released_at": null
   },
   "sunshade-links": {
@@ -86,9 +86,9 @@
     "released_at": null
   },
   "sunshade-packages": {
-    "tag": "@digitalcanopy/ui@0.2.0",
-    "sha": "9cbae192071405b048572272b4db635cc8e6a54c",
-    "released_at": "2026-11-28T13:51:47Z"
+    "tag": "@digitalcanopy/ui@0.4.0",
+    "sha": "16928d92922e3559f750860cb556c57c2764bdcd",
+    "released_at": "2026-12-07T00:32:36Z"
   },
   "sunshade-syndication": {
     "tag": "v0.0.0-unreleased",
@@ -97,12 +97,12 @@
   },
   "sunshade-tracker": {
     "tag": "v0.0.0-unreleased",
-    "sha": "b4450c890016a88dae54bb0bbaf778b3b37d7693",
+    "sha": "9570dcbdceffed43b53c4620da22366d9ded846e",
     "released_at": null
   },
   "valerie": {
     "tag": "v0.0.0-unreleased",
-    "sha": "96c03b51cc3108b3a2b6893504da4d5badf10dd7",
+    "sha": "9260ba569b5b8b2fc2890ada03a7fb5f225f63c9",
     "released_at": null
   }
 }
