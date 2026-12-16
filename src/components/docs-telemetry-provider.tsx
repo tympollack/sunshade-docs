@@ -3,7 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnalyticsProvider, useAnalytics } from '@digitalcanopy/analytics/react';
-import { DOCS_ANALYTICS_APP_ID, resolveDocsTelemetryEndpoint } from '@/lib/analytics';
+import {
+  DOCS_ANALYTICS_APP_ID,
+  resolveDocsTelemetryConfig,
+  type DocsTelemetryConfig,
+} from '@/lib/analytics';
 
 function DocsRoutePageview() {
   const pathname = usePathname() || '/';
@@ -18,19 +22,20 @@ function DocsRoutePageview() {
 
 /**
  * Wraps the documentation portal in the cookieless AnalyticsProvider and
- * emits route-change pageviews to Hub /api/telemetry.
+ * emits route-change pageviews to Hub /api/telemetry on allowlisted origins.
  */
 export function DocsTelemetryProvider({ children }: { children: React.ReactNode }) {
-  const [endpoint, setEndpoint] = useState<string>(() => resolveDocsTelemetryEndpoint());
+  const [config, setConfig] = useState<DocsTelemetryConfig>(() => resolveDocsTelemetryConfig());
 
   useEffect(() => {
-    setEndpoint(resolveDocsTelemetryEndpoint());
+    setConfig(resolveDocsTelemetryConfig());
   }, []);
 
   return (
     <AnalyticsProvider
       appId={DOCS_ANALYTICS_APP_ID}
-      endpoint={endpoint}
+      endpoint={config.endpoint}
+      enabled={config.enabled}
       batchSize={5}
       flushIntervalMs={2500}
     >
