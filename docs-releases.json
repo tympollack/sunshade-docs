@@ -2,7 +2,7 @@
   "$comment": "Release lockfile. Records the last compiled release per repo so each run can diff tag-to-tag. Managed automatically by scripts/compile-docs.mjs - do not hand-edit.",
   "avatar-studio": {
     "tag": "v0.0.0-unreleased",
-    "sha": "befe65d8c4fdfbc1aeab6e71cef5150404acced3",
+    "sha": "db17c60ee120c2cbcbd118d1a33c02b27c24cd98",
     "released_at": null
   },
   "cozy": {
@@ -42,7 +42,7 @@
   },
   "patchwork": {
     "tag": "v0.0.0-unreleased",
-    "sha": "93b5522f78fe9086d805eadcd495cb3c900b33b0",
+    "sha": "ede695f689e59d98519904fdfb661fc57d58c8ad",
     "released_at": null
   },
   "pocket-pitch": {
@@ -67,7 +67,7 @@
   },
   "sunshade-db-platform": {
     "tag": "v0.0.0-unreleased",
-    "sha": "15cd83e7e86755db52e0b98302894a3c1cf549e6",
+    "sha": "fc24d6c4fee964171330b5fc4f19e4b506fc3c62",
     "released_at": null
   },
   "sunshade-hub-ui": {
@@ -86,9 +86,9 @@
     "released_at": null
   },
   "sunshade-packages": {
-    "tag": "@digitalcanopy/ui@0.4.1",
-    "sha": "fe724f969e86b6eee65dab6aa7c154d5dc64c3b4",
-    "released_at": "2026-12-13T23:34:53Z"
+    "tag": "@digitalcanopy/ui@0.4.2",
+    "sha": "b271fc31c83e643dd7c55f3a854a17b706836b8e",
+    "released_at": "2026-12-15T05:48:46Z"
   },
   "sunshade-syndication": {
     "tag": "v0.0.0-unreleased",
@@ -97,7 +97,7 @@
   },
   "sunshade-tracker": {
     "tag": "v0.0.0-unreleased",
-    "sha": "6da7279166b99e6727464e89ced564ba449dd16e",
+    "sha": "f885453ea7e252e8d31bb26c405ea2576f7116cb",
     "released_at": null
   },
   "valerie": {
