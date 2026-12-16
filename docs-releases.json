@@ -7,7 +7,7 @@
   },
   "cozy": {
     "tag": "v0.0.0-unreleased",
-    "sha": "76c2ec6bf8c14fade6a443a2560cfeaf21cbf0ae",
+    "sha": "928cb2a9a5d3107f51be1f8113786804b5650b74",
     "released_at": null
   },
   "critterverse": {
@@ -102,7 +102,7 @@
   },
   "valerie": {
     "tag": "v0.0.0-unreleased",
-    "sha": "7459bb9711f8b606d1c4ff46e531a073fbfa8f37",
+    "sha": "8d22b1e5f231adfbefa4838623c18599f9a39e2a",
     "released_at": null
   }
 }
