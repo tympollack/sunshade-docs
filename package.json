@@ -16,6 +16,7 @@
     "compile-docs": "node scripts/compile-docs.mjs"
   },
   "dependencies": {
+    "@digitalcanopy/analytics": "^0.3.0",
     "cn": "^0.5.2",
     "fumadocs-core": "16.19.4",
     "fumadocs-mdx": "15.6.3",
