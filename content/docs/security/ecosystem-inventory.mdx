@@ -1,0 +1,109 @@
+---
+title: Ecosystem Inventory
+description: Authoritative matrix of repositories, applications, domains, and hosting platforms for the SunShade security audit.
+---
+
+This matrix is the audit target list for `TASK-SEC-AUDIT-INVENTORY`. Every security scan, header rollout, and hardening task uses this document to decide what to check. First pass compiled 2026-12-18 from local repository checkouts, configuration files, and domain references in source.
+
+Cells marked **unverified** have no confirming evidence yet. Unverified entries are follow-up work, not blanks.
+
+## How to Read the Tiers
+
+| Tier | Meaning |
+| :--- | :--- |
+| A | Core platform services. Identity, data, documentation, and shared packages. Highest audit priority. |
+| B | Live product applications on `.sunshade.icu` or confirmed production hosting. |
+| C | Product applications in development or pre-launch. Audit before launch; lower urgency. |
+| D | Adjacent or external projects outside the core SunShade platform. Scoped separately. |
+| — | Excluded. Duplicate checkouts, worktrees, or non-repository folders. Not audit targets. |
+
+## Tier A — Core Platform Services
+
+| Repository | Application | Framework | Hosting | Production host | Staging host | Scan artifact paths | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `sunshade-hub-ui` | SunShade Hub (SSO identity provider) | Solito monorepo: Next.js (`apps/next`) + Expo (`apps/expo`) | Vercel | `hub.sunshade.icu` | `hub-stag.sunshade.icu` | `apps/next/.next` | Central identity. Root domain cookie on `.sunshade.icu`. Repo also carries `supabase/` seed and local dev config. |
+| `sunshade-db-platform` | Database migration authority | Supabase migrations | Supabase | `db.sunshade.icu` (unverified) | n/a | n/a | Owns all shared schemas, RLS policies, RPCs. No client bundle. Phase 2 harness lives here. |
+| `sunshade-packages` | `@digitalcanopy/*` npm packages | TypeScript library workspace | npm registry | npm | n/a | `packages/*/dist` | Publishes `security`, `links`, `cadence`, `health`, `analytics`, `ui`, `supabase`, `reels-engine` and others. Consumers inherit its dependency risk. |
+| `sunshade-docs` | Documentation portal (this site) | Next.js 16.4.6 static export (Fumadocs) | Cloudflare Pages | `docs.sunshade.icu` | `docs-stag.sunshade.icu` | `out/` | `wrangler.jsonc` with `pages_build_output_dir: out`. |
+| `sunshade-tracker` | SunShade Tracker | Next.js 15.1.7 | Vercel | `track.sunshade.icu` | `track-stag.sunshade.icu` | `.next/` | Hub SSO plus workspace API keys. `vercel.json` carries wildcard API CORS combined with credentialed CORS; flagged for Phase 3 review. |
+| `sunshade-web` (GitHub repo `sunshade-www`) | Public website | Vite + React 19 | Cloudflare Pages | `www.sunshade.icu` | `www-stag.sunshade.icu` | `dist/` (unverified) | References Hub SSO. Confirm edge serving layer for headers. |
+| `hub-admin-gateway` | Admin gateway | Next.js 14.1.0 | Vercel | `admin.sunshade.icu` | unverified | `.next/` | Next.js major version is far behind the rest of the estate. Version currency is itself a finding candidate. |
+
+## Tier B — Live Product Applications
+
+| Repository | Application | Framework | Hosting | Production host | Staging host | Scan artifact paths | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `cozy` | Cozy | Next.js 16.2.10 | Vercel | `cozy.sunshade.icu` | `cozy-stag.sunshade.icu` | `.next/` | Hub SSO. Vault table `cozy.post_locations` is a Phase 2 priority. No response headers configured yet. |
+| `valerie` | Valerie | Next.js 16.2.6 + Workers | Vercel + Cloudflare Workers | `valerie.sunshade.icu` | `valerie-stag.sunshade.icu` | `.next/`, `workers/` builds | `valerie.poll_responses` is a Phase 2 priority table. |
+| `sunshade-learn` | SunShade Learn | Vite + React 19 | Cloudflare Pages | `learn.sunshade.icu` | `learn-stag.sunshade.icu` | `dist/` (unverified) | Hub SSO references confirmed in source. |
+| `sunshade-links` | SunShade Links | Monorepo: `links-dashboard`, `links-edge-worker`, `htn-trust-engine`, `sunshade_links_dart` | Cloudflare Workers + unverified dashboard hosting | `links.sunshade.icu` | `links-stag.sunshade.icu` | per-app build outputs (unverified) | Legacy `staging-links.sunshade.icu` references found in source; confirm whether that host is still live and whether it bypasses controls. |
+| `sunshade-cast` | SunShade Cast | Monorepo: `cast-web`, `rtmp-relay` | unverified | `cast.sunshade.icu` | `cast-stag.sunshade.icu` | unverified | `replay-stag.sunshade.icu` also referenced. RTMP relay is a non-HTTP surface needing separate review. |
+| `sunshade-maps` | SunShade Maps | Next.js 16.3.8 monorepo + `gis-discovery-agent` worker | Vercel + Workers | unverified | unverified | `.next/`, worker builds | No production hostname evidence found locally. Confirm deployment before Phase 3. |
+| `sunshade-token-bounty-engine` | Token Bounty Engine | Node service, `supabase-js` | unverified | `bounty.sunshade.icu` referenced | unverified | n/a | Public package metadata. Financial-adjacent logic; treat as sensitive. |
+| `sunshade-syndication` | Syndication worker | Monorepo with `syndication-worker` | Cloudflare Workers (unverified) | unverified | unverified | worker builds | No domain evidence found. Confirm whether deployed at all. |
+| `sunshade-icu-info` | Root info page | Static HTML + `_headers` | Cloudflare Pages (unverified) | unverified | unverified | repository root HTML | Likely serves the apex or www fallback. Has `_headers` already; audit its contents in Phase 3. |
+| `avatar-studio` | Avatar Studio | Vite + React 18, Cloudflare Functions | Cloudflare Pages | `avatar.sunshade.icu` referenced | unverified | `dist/` (unverified) | Heavy references to `assets.sunshade.icu` and `media.sunshade.icu`; asset hosting needs edge audit coverage. |
+
+## Tier C — In-Development Product Applications
+
+| Repository | Application | Framework | Hosting | Domain evidence | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `patchwork` | Patchwork | Expo + Cloudflare Workers | Workers + mobile | `patchwork.sunshade.icu`, `patchwork-api.sunshade.icu`, `patchwork-stag.sunshade.icu` | API worker is a distinct attack surface. |
+| `patchwork-core-backend` | Patchwork backend | Cloudflare Workers | Workers | unverified | R2 migration work in progress; relevant to Phase 5 bucket audit. |
+| `critterverse` | Critterverse | Next.js 16.2.10 | unverified | `custom-ip.sunshade.icu` references only | Carries local `supabase/` directory; confirm no migration drift from `sunshade-db-platform` ownership. |
+| `makerverse` | Makerverse | Next.js 16.3.2 | Vercel | `makerverse.sunshade.icu`, `mail.madeintheshade.wtf` references | Cross-domain mail references need explanation in Phase 1 notes. |
+| `speak-for-the-dead` | Speak for the Dead | Next.js 16.2.10 | unverified | none | No domain evidence found. |
+| `dart-up-client` | Dart-Up | Flutter | mobile/desktop | `dartup.sunshade.icu` referenced in Hub | Native client; audit API usage rather than web headers. |
+| `sunshade-chess` | SunShade Chess | Flutter | mobile/desktop | none | Folder is not a git repository locally. Confirm source control status. |
+| `finger-fever` | Finger Fever | Vite + React 18 | unverified | `custom.sunshade.icu` / `custom-ip.sunshade.icu` references | Placeholder-looking host references; verify what these mean. |
+| `pocket_pitch` | Pocket Pitch | Flutter | mobile/desktop | none | |
+| `puk_huk` | Puk Huk | Flutter web (`vercel.json` present) | Vercel | unverified | |
+| `second-wind-a-new-war` | Second Wind | Flutter + `supabase/` | unverified | unverified | Carries `vercel.json` and `supabase/` directory. |
+| `lexshade` | Lexshade | Flutter web | Vercel | unverified | Public repository. Confirm no secrets in public history. |
+| `sunshade-reels` | SunShade Reels | Vite static | unverified | none | Shares `reels-engine` package with `sunshade-packages`. |
+| `sftd-population` | SFTD population tooling | Python + `supabase/` | scripts | n/a | Service-role usage risk if scripted against production. |
+
+## Tier D — Adjacent and External Projects
+
+| Repository | Application | Framework | Hosting | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| `madeintheshade` | Made in the Shade | Static HTML + Cloudflare Functions | Cloudflare Pages | `madeintheshade.wtf`. Not a Next.js app; headers must come from the edge layer. Original tracker story mislabeled it; corrected in `TASK-SEC-VERCEL-HEADERS`. |
+| `pym-energy-triage` | PYM Energy triage | Vite + React 19 | unverified | Outside `.sunshade.icu` but uses Supabase. Confirm which Supabase project and whether it shares the platform instance. |
+| `pym-energy-web` | PYM Energy web | Static HTML + Cloudflare Functions | Cloudflare Pages | External project. |
+
+## Excluded Checkouts
+
+These local folders are duplicate checkouts, worktrees, or non-repository directories. They are not separate audit targets.
+
+| Folder | Reason excluded |
+| :--- | :--- |
+| `sunshade-db-platform-herald` | Worktree checkout of `sunshade-db-platform` |
+| `sunshade-db-platform-patronage` | Worktree checkout of `sunshade-db-platform` |
+| `sunshade-db-platform-tbe-concurrency` | Worktree checkout of `sunshade-db-platform` |
+| `speak-for-the-dead-pr5` | Branch checkout of `speak-for-the-dead` |
+| `sd_client` | Duplicate remote of `dart-up-client` |
+| `security-worktrees` | Agent worktree scratch space |
+| `dartup-ref` | Not under git source control locally |
+| `sunshade-chess` | Not under git source control locally; listed in Tier C pending confirmation |
+
+## Evidence Gaps and Follow-Ups
+
+Open gaps from the first pass. Close each one and update the matrix.
+
+| # | Gap | Affected entries | State |
+| :--- | :--- | :--- | :--- |
+| 1 | Production hostnames unverified | `sunshade-maps`, `sunshade-cast`, `sunshade-syndication`, `sunshade-icu-info`, `sunshade-token-bounty-engine` | Open |
+| 2 | Build artifact paths unconfirmed for Vite/static apps | `sunshade-web`, `sunshade-learn`, `avatar-studio`, `sunshade-reels` | Closed 2026-12-18 — `dist/` confirmed by Phase 1 artifact scans for `sunshade-web`, `sunshade-learn`, `avatar-studio`, `sunshade-reels`, `patchwork`, `sunshade-token-bounty-engine`, `finger-fever`, `pym-energy-triage`; `.next/static` confirmed for all Next.js apps; Flutter web `build/` confirmed for native-app web targets |
+| 3 | `staging-links.sunshade.icu` legacy host status unknown | `sunshade-links` | Open |
+| 4 | `custom-ip.sunshade.icu` and `custom.sunshade.icu` references unexplained | `critterverse`, `finger-fever` | Open |
+| 5 | Whether Tier C repos with `supabase/` directories drift from `sunshade-db-platform` migration ownership | `critterverse`, `speak-for-the-dead`, `second-wind-a-new-war`, `lexshade` | Open |
+| 6 | `mail.madeintheshade.wtf` references inside `makerverse` unexplained | `makerverse` | Open |
+| 7 | `sunshade-chess` and `dartup-ref` source control status | Tier C | Open |
+| 8 | Asset hosts `assets.sunshade.icu` and `media.sunshade.icu` lack a clear owning repository in this matrix | `avatar-studio`, `cozy`, `sunshade-hub-ui` consumers | Open |
+
+## Maintenance Rules
+
+1. Update this matrix when any application ships, changes hosting, or gains a hostname.
+2. Phase 1 scan runs must name the artifact paths from this matrix. If a path is wrong, fix the matrix and the scan.
+3. Do not remove rows. Mark retired applications as retired with a date.
+4. The tracker item `TASK-SEC-AUDIT-INVENTORY` stays open until every evidence gap above is closed.
