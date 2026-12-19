@@ -13,7 +13,7 @@ This document is the master plan and living record for the SunShade platform sec
 | :--- | :--- | :--- | :--- |
 | 0 | Ecosystem inventory | `TASK-SEC-AUDIT-INVENTORY` | In progress |
 | 1 | Read-only scanning sweep | `TASK-SEC-ENV-BUNDLE-SCAN`, `TASK-SEC-PACKAGES-NPM-AUDIT` | In progress |
-| 2 | Supabase RLS audit | `TASK-SEC-RLS-AUDIT-AUTOMATION`, `TASK-SEC-SUPABASE-RLS-AUDIT` | Not started |
+| 2 | Supabase RLS audit | `TASK-SEC-RLS-AUDIT-AUTOMATION`, `TASK-SEC-SUPABASE-RLS-AUDIT` | Dependency in progress (smoke harness PR #199) |
 | 3 | Headers and CSP rollout | `TASK-SEC-VERCEL-HEADERS`, `TASK-SEC-CSP-ROLLOUT` | Not started |
 | 4 | GitHub hardening and CI baseline | `TASK-SEC-GITHUB-DEPENDABOT`, `TASK-SEC-CI-BASELINE` | Not started |
 | 5 | Cloudflare edge lockdown | `TASK-SEC-CF-EDGE-LOCKDOWN` | Not started |
@@ -160,7 +160,7 @@ Key exposure assessment: published runtime dependencies of the affected packages
 ## Phase 2 — Supabase RLS Audit
 
 **Tracker**: `TASK-SEC-RLS-AUDIT-AUTOMATION` (Critical), `TASK-SEC-SUPABASE-RLS-AUDIT` (Critical)
-**State**: Not started
+**State**: Dependency in progress — the local smoke harness (`TASK-DB-LOCAL-SMOKE-HARNESS`, PR #199) is built and validated; its first run already surfaced candidate findings now registered below.
 **Priority note**: This is the highest-risk deep audit track. It directly affects data exposure. Start it as soon as Phase 0 evidence gaps close; do not wait for Phase 3 or later.
 
 ### Objective
@@ -182,9 +182,13 @@ Prove that row level security protects every non-system table, that PostgREST ex
 
 | Date | Target | Check | Result | Evidence artifact |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-19 | Local from-zero database (harness first run) | Catalog-level privilege assertions | 13/19 verification suites pass; 6 fail. Two failures are candidate security findings needing real probes: `anon` holds EXECUTE on `tracker.get_work_items_delta` (catalog-level, likely an unrevoked default PUBLIC grant) and cross-user vesting not rejected in `hub` token ledger RPC (possibly a JWT-claim convention mismatch in the suite instead). Four other failures are test-infrastructure defects, not product defects. | `sunshade-db-platform` PR #199 |
+| 2026-12-19 | Legacy suite corpus | Role-impersonation idiom audit | Verified empirically: `set_config('role', 'anon', true)` is a silent no-op — `current_user` stays `postgres` and RLS never engages. Every RLS assertion written that way has never tested anything, including the password-protected short-link anon-read assertion and the valerie cross-user digest assertion. Those probes are **inconclusive, not passing** — re-verification is queued in `TASK-DB-SUITE-REPAIR-ROLE-IMPERSONATION`. | PR #199 review evidence |
 | _Record each RLS audit check here._ | | | | |
 
 ### Remediation Notes
+
+- 2026-12-19: `TASK-DB-SUITE-REPAIR-ROLE-IMPERSONATION` created (Critical, child of `STORY-DB-HYGIENE-AND-SQUASH`) to repair the broken impersonation idiom, JWT-claim convention mismatches, and pre-history data dependencies, then re-run the inconclusive security assertions for real. Confirmed exposures route here as findings.
 
 _Record remediation decisions and migration links here. RLS remediation migrations belong only in `sunshade-db-platform`._
 
