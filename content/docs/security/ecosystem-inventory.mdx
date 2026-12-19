@@ -53,13 +53,13 @@ Cells marked **unverified** have no confirming evidence yet. Unverified entries 
 | `critterverse` | Critterverse | Next.js 16.2.10 | unverified | `custom-ip.sunshade.icu` references only | Carries local `supabase/` directory; confirm no migration drift from `sunshade-db-platform` ownership. |
 | `makerverse` | Makerverse | Next.js 16.3.2 | Vercel | `makerverse.sunshade.icu`, `mail.madeintheshade.wtf` references | Cross-domain mail references need explanation in Phase 1 notes. |
 | `speak-for-the-dead` | Speak for the Dead | Next.js 16.2.10 | unverified | none | No domain evidence found. |
-| `dart-up-client` | Dart-Up | Flutter | mobile/desktop | `dartup.sunshade.icu` referenced in Hub | Native client; audit API usage rather than web headers. |
+| `dart-up-client` | Dart-Up | Flutter | mobile/desktop | `dartup.sunshade.icu` referenced in Hub and **live** on Cloudflare per 2026-12-18 probe | Native client; audit API usage rather than web headers. Live web host suggests a deployed Flutter web build — confirm ownership and intent. |
 | `sunshade-chess` | SunShade Chess | Flutter | mobile/desktop | none | Folder is not a git repository locally. Confirm source control status. |
 | `finger-fever` | Finger Fever | Vite + React 18 | unverified | `custom.sunshade.icu` / `custom-ip.sunshade.icu` references | Placeholder-looking host references; verify what these mean. |
 | `pocket_pitch` | Pocket Pitch | Flutter | mobile/desktop | none | |
 | `puk_huk` | Puk Huk | Flutter web (`vercel.json` present) | Vercel | unverified | |
 | `second-wind-a-new-war` | Second Wind | Flutter + `supabase/` | unverified | unverified | Carries `vercel.json` and `supabase/` directory. |
-| `lexshade` | Lexshade | Flutter web | Vercel | unverified | Public repository. Confirm no secrets in public history. |
+| `lexshade` | Lexshade | Flutter web | Vercel | unverified | **Private** repository (corrected 2026-12-18). Migration drift confirmed — see SEC-F-003. |
 | `sunshade-reels` | SunShade Reels | Vite static | unverified | none | Shares `reels-engine` package with `sunshade-packages`. |
 | `sftd-population` | SFTD population tooling | Python + `supabase/` | scripts | n/a | Service-role usage risk if scripted against production. |
 
@@ -92,14 +92,49 @@ Open gaps from the first pass. Close each one and update the matrix.
 
 | # | Gap | Affected entries | State |
 | :--- | :--- | :--- | :--- |
-| 1 | Production hostnames unverified | `sunshade-maps`, `sunshade-cast`, `sunshade-syndication`, `sunshade-icu-info`, `sunshade-token-bounty-engine` | Open |
+| 1 | Production hostnames unverified | `sunshade-maps`, `sunshade-cast`, `sunshade-syndication`, `sunshade-icu-info`, `sunshade-token-bounty-engine` | Closed 2026-12-18 — HTTP probe evidence; see deployment verification table below. `maps.sunshade.icu` is live on Vercel. Cast, syndication, icu-info, and bounty hosts do not serve HTTP. |
 | 2 | Build artifact paths unconfirmed for Vite/static apps | `sunshade-web`, `sunshade-learn`, `avatar-studio`, `sunshade-reels` | Closed 2026-12-18 — `dist/` confirmed by Phase 1 artifact scans for `sunshade-web`, `sunshade-learn`, `avatar-studio`, `sunshade-reels`, `patchwork`, `sunshade-token-bounty-engine`, `finger-fever`, `pym-energy-triage`; `.next/static` confirmed for all Next.js apps; Flutter web `build/` confirmed for native-app web targets |
-| 3 | `staging-links.sunshade.icu` legacy host status unknown | `sunshade-links` | Open |
-| 4 | `custom-ip.sunshade.icu` and `custom.sunshade.icu` references unexplained | `critterverse`, `finger-fever` | Open |
-| 5 | Whether Tier C repos with `supabase/` directories drift from `sunshade-db-platform` migration ownership | `critterverse`, `speak-for-the-dead`, `second-wind-a-new-war`, `lexshade` | Open |
-| 6 | `mail.madeintheshade.wtf` references inside `makerverse` unexplained | `makerverse` | Open |
-| 7 | `sunshade-chess` and `dartup-ref` source control status | Tier C | Open |
-| 8 | Asset hosts `assets.sunshade.icu` and `media.sunshade.icu` lack a clear owning repository in this matrix | `avatar-studio`, `cozy`, `sunshade-hub-ui` consumers | Open |
+| 3 | `staging-links.sunshade.icu` legacy host status unknown | `sunshade-links` | Closed 2026-12-18 — host is **live** (HTTP 200 via Cloudflare). Duplicate legacy staging surface; recorded as finding `SEC-F-006`. |
+| 4 | `custom-ip.sunshade.icu` and `custom.sunshade.icu` references unexplained | `critterverse`, `finger-fever` | Closed 2026-12-18 — test fixtures only. Both appear exclusively in `tests/assetManifest.test.ts` as controlled-domain CDN override assertions. No production infrastructure. |
+| 5 | Whether Tier C repos with `supabase/` directories drift from `sunshade-db-platform` migration ownership | `critterverse`, `speak-for-the-dead`, `second-wind-a-new-war`, `lexshade` | Closed 2026-12-18 — **drift confirmed in two repos**. `lexshade` carries 10 migration files whose schema objects are absent from central migrations (`SEC-F-003`). `speak-for-the-dead` carries `supabase/unified_views.sql` with hand-run ALTER/UPDATE/VIEW mutations not present in central migrations (`SEC-F-004`). `critterverse` and `second-wind-a-new-war` carry only config and edge functions — no drift. |
+| 6 | `mail.madeintheshade.wtf` references inside `makerverse` unexplained | `makerverse` | Closed 2026-12-18 — transactional email sender domain. `drops@mail.madeintheshade.wtf` is the default FROM address for Makerverse drop alerts (`lib/email/dropAlerts.ts`). Cross-brand sending is deliberate configuration; confirm the domain is verified in the email provider and evaluate brand alignment separately. |
+| 7 | `sunshade-chess` and `dartup-ref` source control status | Tier C | Closed 2026-12-18 — `sunshade-chess` exists on GitHub as a **public** repository but is stale (last push 2026-06-30); the local folder is disconnected from git. `dartup-ref/dartup-referee` is a Go backend existing only locally — no GitHub repository, no source control — and carries its own `dartup_schema.sql` (`SEC-F-005`). |
+| 8 | Asset hosts `assets.sunshade.icu` and `media.sunshade.icu` lack a clear owning repository in this matrix | `avatar-studio`, `cozy`, `sunshade-hub-ui` consumers | Closed 2026-12-18 — `assets.sunshade.icu` is the public URL of the Cloudflare R2 bucket `sunshade-public-assets`, bound in `avatar-studio/wrangler.toml` (`AVATAR_BUCKET`, `PUBLIC_CDN_URL`). `media.sunshade.icu` is referenced as `MEDIA_CDN_URL` in the same config but does not serve HTTP. `db.sunshade.icu` is the Supabase endpoint alias. R2 public-access scoping verification assigned to Phase 5. |
+
+## Deployment Verification Evidence
+
+HTTP probe results from 2026-12-18. Method note: the audit workstation resolves `*.sunshade.icu` through split-horizon DNS to RFC1918 addresses, so DNS resolution alone is not deployment evidence. Live status below comes from real HTTP responses with edge headers.
+
+| Host | Live | Edge platform | Evidence |
+| :--- | :--- | :--- | :--- |
+| `sunshade.icu` | yes (308 redirect) | Cloudflare | `server: cloudflare`, cf-ray present |
+| `www.sunshade.icu` | yes (200) | Cloudflare | cf-ray present |
+| `hub.sunshade.icu` | yes (307) | Vercel | `server: Vercel`, x-vercel-id |
+| `track.sunshade.icu` | yes (200) | Vercel | x-vercel-id |
+| `cozy.sunshade.icu` | yes (307) | Vercel | x-vercel-id |
+| `docs.sunshade.icu` | yes (200) | Cloudflare | cf-ray present |
+| `learn.sunshade.icu` | yes (200) | Cloudflare | cf-ray present |
+| `links.sunshade.icu` | yes (200) | Cloudflare | cf-ray present; note `x-matched-path` header suggests Cloudflare-to-Vercel routing — verify in Phase 5 |
+| `staging-links.sunshade.icu` | yes (200) | Cloudflare | legacy duplicate staging surface — `SEC-F-006` |
+| `valerie.sunshade.icu` | yes (308) | Vercel | x-vercel-id |
+| `admin.sunshade.icu` | yes (200) | Vercel | x-vercel-id |
+| `maps.sunshade.icu` | yes (200) | Vercel | production host for `sunshade-maps` confirmed |
+| `avatar.sunshade.icu` | yes (200) | Cloudflare | cf-ray present |
+| `assets.sunshade.icu` | yes (404 at root) | Cloudflare R2 | host live; root path has no object, expected for a bucket origin |
+| `dartup.sunshade.icu` | yes (200) | Cloudflare | live despite Dart-Up being pre-launch in Tier C — confirm intent |
+| `cast.sunshade.icu` | no | — | connection failure |
+| `replay.sunshade.icu` | no | — | connection failure |
+| `bounty.sunshade.icu` | no | — | connection failure; token-bounty-engine not publicly deployed |
+| `patchwork.sunshade.icu` | no | — | connection failure |
+| `patchwork-api.sunshade.icu` | no | — | connection failure |
+| `media.sunshade.icu` | no | — | connection failure despite `MEDIA_CDN_URL` reference in avatar-studio config |
+| `db.sunshade.icu` | no (HTTP) | — | Supabase endpoint alias; not expected to serve browser traffic at root |
+
+## GitHub Organization Comparison
+
+Compared 2026-12-18 against repositories under the `tympollack` GitHub account. Every SunShade platform repository in this matrix exists on GitHub. Additional non-platform repositories exist (`clickertest`, `clicker-better`, `beer-miles-scratch`, `ez-bid-backend`, `ez-bid-web`, `n-cube`, `n-cube-editor`, `fortress-oblivion`, `keep-rocket-league`, `BulkSessionLoaderUI`, `startbootstrap-creative`, `pym-energy-*`) and are out of audit scope unless they share Supabase infrastructure — `pym-energy-*` already sits in Tier D for that reason.
+
+Visibility corrections and notes: `lexshade`, `sunshade-db-platform`, `hub-admin-gateway`, and `sftd-population` are **private** repositories. `sunshade-chess`, `sunshade-tracker`, and most application repositories are public. Public repository inventory is itself attack surface research material; Phase 4 should confirm no sensitive operational detail leaks through public repos.
 
 ## Maintenance Rules
 
