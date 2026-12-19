@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "shared-architecture",
+    "security",
     "apps",
     "operations",
     "whats-new"

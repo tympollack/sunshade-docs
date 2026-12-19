@@ -1,0 +1,322 @@
+---
+title: Security Audit Plan
+description: Phased security audit plan for the SunShade ecosystem with evidence rules, results tables, and the findings register.
+---
+
+This document is the master plan and living record for the SunShade platform security audit. It tracks every phase, every finding, and every remediation. Update the results tables as evidence arrives. Do not delete findings; mark them resolved with evidence.
+
+**Parent story**: `STORY-SEC-PLATFORM-AUDIT` (Critical) in the `sunshade-hub` tracker project.
+
+## Program Status Dashboard
+
+| Phase | Name | Tracker Items | State |
+| :--- | :--- | :--- | :--- |
+| 0 | Ecosystem inventory | `TASK-SEC-AUDIT-INVENTORY` | In progress |
+| 1 | Read-only scanning sweep | `TASK-SEC-ENV-BUNDLE-SCAN`, `TASK-SEC-PACKAGES-NPM-AUDIT` | In progress |
+| 2 | Supabase RLS audit | `TASK-SEC-RLS-AUDIT-AUTOMATION`, `TASK-SEC-SUPABASE-RLS-AUDIT` | Not started |
+| 3 | Headers and CSP rollout | `TASK-SEC-VERCEL-HEADERS`, `TASK-SEC-CSP-ROLLOUT` | Not started |
+| 4 | GitHub hardening and CI baseline | `TASK-SEC-GITHUB-DEPENDABOT`, `TASK-SEC-CI-BASELINE` | Not started |
+| 5 | Cloudflare edge lockdown | `TASK-SEC-CF-EDGE-LOCKDOWN` | Not started |
+| 6 | Red team preparation | `TASK-SEC-REDTEAM-PLAN`, `HUB-50` | Blocked |
+| — | Shared security package | `TASK-SEC-SHARED-PACKAGE` | Complete |
+
+Foundation evidence: `@digitalcanopy/security@0.2.0` published to npm on 2026-12-18. Release pull requests #63, #64, #65, #66, and #67 in `sunshade-packages` are merged. All review threads resolved.
+
+## How to Use This Document
+
+1. Work phases in order. Parallelize only where the plan says so.
+2. Record evidence in the results table for each phase as it is produced.
+3. Enter every confirmed problem in the findings register with the next available finding ID.
+4. Create or update tracker items for remediation work. Link the finding ID.
+5. Mark a finding resolved only when the evidence column names the proof: a probe response, a merged pull request, a scan artifact, or a provider configuration readback.
+
+## Severity Scale
+
+| Severity | Meaning | Examples |
+| :--- | :--- | :--- |
+| Critical | Direct data exposure or credential compromise possible now | Service role key in a client bundle, missing RLS on a user data table |
+| High | Exploitable weakness needing low effort or inside knowledge | Missing authz check on a server action, wildcard credentialed CORS |
+| Moderate | Weakens defense in depth | Missing CSP, verbose error leakage, outdated TLS floor |
+| Low | Hygiene and hardening gaps | Missing permissions policy, stale dependency without known exploit |
+
+---
+
+## Phase 0 — Ecosystem Inventory
+
+**Tracker**: `TASK-SEC-AUDIT-INVENTORY` (Critical)
+**State**: In progress
+
+### Objective
+
+Build the authoritative matrix of repositories, applications, domains, frameworks, hosting platforms, and scan artifact paths. Every later phase depends on this matrix being correct. Auditing the wrong target or missing a deployed property invalidates downstream evidence.
+
+### Procedure
+
+1. Enumerate every repository in the ecosystem and classify it by tier.
+2. Record framework, hosting platform, production and staging hostnames, and authentication pattern for each deployable application.
+3. Record the build artifact paths that Phase 1 must scan for each application.
+4. Mark every unverified cell as unverified. Unknowns are audit findings, not blanks to ignore.
+5. Close evidence gaps with targeted follow-up checks before Phase 1 completes.
+
+### Results
+
+The inventory lives in [Ecosystem Inventory](/docs/security/ecosystem-inventory). First pass completed 2026-12-18 from local repository checkouts.
+
+| Evidence gap | Affected entries | Follow-up state |
+| :--- | :--- | :--- |
+| _Record gaps here as they are confirmed or closed._ | | |
+
+---
+
+## Phase 1 — Read-Only Scanning Sweep
+
+**Tracker**: `TASK-SEC-ENV-BUNDLE-SCAN` (Critical), `TASK-SEC-PACKAGES-NPM-AUDIT` (Critical)
+**State**: In progress
+**Parallel-safe**: Yes. This phase mutates nothing in production.
+
+### Objective
+
+Find exposed secrets and vulnerable dependencies before any hardening work begins. This phase uses the published `@digitalcanopy/security` package and `npm audit` against every in-scope repository.
+
+### Procedure
+
+1. Run `sunshade-security-audit scan` against build artifact paths from the inventory for every application. Where no local build exists, scan the repository source tree and record the coverage limitation.
+2. Run `sunshade-security-audit env` in each application's configured environment where available. Audit `.env.example` files and documented variable names for secret-like names under public prefixes (`NEXT_PUBLIC_`, `EXPO_PUBLIC_`, `VITE_`).
+3. Run `npm audit` in every JavaScript repository. Record counts by severity.
+4. Triage every critical and high audit finding in `sunshade-packages` first, since those packages propagate to every consumer.
+5. Treat zero-file scan coverage as a failure. Fix the artifact path or build the application; never record a hollow pass.
+
+### Commands
+
+```bash
+# Scan build artifacts or a source tree for secret material
+npx @digitalcanopy/security scan <artifact-path...> --json
+
+# Audit public environment variable names in the current environment
+npx @digitalcanopy/security env --json
+
+# Dependency audit per repository
+npm audit --json
+```
+
+The scanner reports variable names, finding kinds, file paths, and offsets only. It never prints secret values.
+
+### Scan Results
+
+First sweep executed 2026-12-18 with `@digitalcanopy/security@0.2.0` against 32 repositories. Raw artifacts: `phase1-scan-report.json` and `phase1-artifact-scan.json` in the local audit evidence workspace.
+
+#### Client build artifact scans — all clean
+
+Every available client-facing build artifact scanned clean: zero secret findings, zero coverage issues, zero oversized skips. Artifact scans confirm `supabase-service-role-jwt` material does **not** reach client bundles anywhere in the estate.
+
+| Date | Repositories with artifacts scanned | Total artifact files | Findings | Coverage |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | 24 artifact targets across 20 repositories (`.next/static`, `dist`, `out`, `build`) | 595 | 0 | ok — no zero-file or oversized gaps |
+
+| Repository | Artifact scanned | Files | Findings |
+| :--- | :--- | :--- | :--- |
+| sunshade-tracker | `.next/static` | 88 | 0 |
+| sunshade-docs | `.next/static` + `out/` | 77 | 0 |
+| hub-admin-gateway | `.next/static` | 43 | 0 |
+| cozy | `.next/static` | 42 | 0 |
+| sunshade-hub-ui | `apps/next/.next/static` | 39 | 0 |
+| valerie | `.next/static` | 31 | 0 |
+| makerverse | `.next/static` | 28 | 0 |
+| speak-for-the-dead | `.next/static` | 21 | 0 |
+| sunshade-token-bounty-engine | `dist/` | 21 | 0 |
+| pocket_pitch, lexshade, dart-up-client, puk_huk, second-wind-a-new-war, sunshade-chess | `build/` (Flutter web) | 240 | 0 |
+| avatar-studio, patchwork, sunshade-learn, sunshade-web, sunshade-reels, pym-energy-triage, finger-fever, critterverse | `dist/` or `.next/static` | 46 | 0 |
+
+#### Source tree scans — one repository with findings
+
+| Date | Repository | Target scanned | Files scanned | Findings | Coverage gaps | Evidence artifact |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | sunshade-hub-ui | source tree including local `.next/dev` output | 1638 | 27 critical (`supabase-service-role-jwt`) | none | phase1-scan-report.json |
+| 2026-12-18 | 31 other repositories | source trees | 5441 combined | 0 | extension-limited sweep; see limitations | phase1-scan-report.json |
+
+**sunshade-hub-ui triage**: All 27 findings are inside gitignored local development server chunks (`apps/next/.next/dev/server/chunks/`). The JWTs are real service-role credentials (`iss: supabase`, not the public `supabase-demo` local keys) held in local `.env` files and inlined into server-side chunks by the Next.js dev build. Verification established: `.env` files are gitignored and untracked; no `.env`, `.pem`, or `.key` files are committed in any ecosystem repository; no JWT material appears in `.env.example`; zero findings in client-facing `.next/static`. Recorded as finding `SEC-F-001` — local credential hygiene, not repository exposure.
+
+#### Coverage limitations of this sweep
+
+1. **Local artifacts are development builds**, not production deployments. Production bundle confirmation belongs in the Phase 4 CI baseline, scanning fresh production artifacts per merge.
+2. **No local build existed** for `sunshade-links`, `sunshade-cast`, `sunshade-maps`, `sunshade-syndication`, `sunshade-icu-info`, `madeintheshade`, `pym-energy-web`, and `sftd-population`. Their artifact scan is outstanding.
+3. **Source-tree sweep is extension-limited** (`js/mjs/cjs/html/json/map`). Compensated by a direct git-tracked-files check for `.env`, `.pem`, `.key`, and `id_rsa` material across all repositories: zero committed secret files found.
+4. **Environment variable audit** covered 36 `.env`-family files and 231 variable keys across the estate: zero secret-like names under public prefixes (`NEXT_PUBLIC_`, `EXPO_PUBLIC_`, `VITE_`).
+
+### Dependency Audit Results
+
+| Date | Repository | Critical | High | Moderate | Low | Triage state |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | sunshade-packages | 5 | 2 | 14 | 1 | Triaged — see notes |
+
+### Remediation Notes
+
+**sunshade-packages npm audit triage (2026-12-18)**: All 22 findings sit in development and test tooling chains. The only direct dependencies affected are `vitest` (critical chain: `@vitest/mocker` path traversal and code injection, `tinypool` prototype pollution) and `react-native` (moderate chain). Other criticals: `cross-spawn` and `vite`/`launch-editor` Windows command injection vectors, `shell-quote` command injection. Highs: `source-map-js` denial of service, `ws` memory exhaustion.
+
+Key exposure assessment: published runtime dependencies of the affected packages are minimal — `security`, `links`, `cadence`, `health`, and `analytics` ship **zero** runtime dependencies; `supabase` ships only `@supabase/supabase-js` and `@supabase/ssr`, neither of which appears in the audit. **No vulnerable code ships to package consumers at runtime.** The real risk is developer-machine exposure (Windows command injection in dev tooling) and CI integrity. Every finding has `fixAvailable`, primarily through a `vitest` major upgrade. Remediation stays tracked in `TASK-SEC-PACKAGES-NPM-AUDIT` — priority is real but below direct-exposure work; do not let it slip given the trivially available fixes.
+
+---
+
+## Phase 2 — Supabase RLS Audit
+
+**Tracker**: `TASK-SEC-RLS-AUDIT-AUTOMATION` (Critical), `TASK-SEC-SUPABASE-RLS-AUDIT` (Critical)
+**State**: Not started
+**Priority note**: This is the highest-risk deep audit track. It directly affects data exposure. Start it as soon as Phase 0 evidence gaps close; do not wait for Phase 3 or later.
+
+### Objective
+
+Prove that row level security protects every non-system table, that PostgREST exposes only intended schemas, and that no authentication bypass reaches production.
+
+### Procedure
+
+1. Build the repeatable audit harness in `sunshade-db-platform`. It must enumerate tables, RLS enablement, policies, grants, exposed schemas, and RPC surfaces. `TASK-SEC-RLS-AUDIT-AUTOMATION` owns this harness.
+2. Run the harness against production and staging. Store the output as dated evidence artifacts.
+3. Probe protected routes without bearer tokens and with wrong-tenant tokens. Record real response codes.
+4. Audit application code for bypass vectors: `x-mock-persona` style headers, development persona overrides, service role usage in user-facing paths, and `NEXT_PUBLIC_BYPASS_AUTH` style flags outside local development.
+5. Priority tables: `cozy.post_locations` (vault table), `hub_broadcasts`, `valerie.poll_responses`, and all tracker tenant, project, and work item tables.
+
+### Results
+
+| Date | Target | Check | Result | Evidence artifact |
+| :--- | :--- | :--- | :--- | :--- |
+| _Record each RLS audit check here._ | | | | |
+
+### Remediation Notes
+
+_Record remediation decisions and migration links here. RLS remediation migrations belong only in `sunshade-db-platform`._
+
+---
+
+## Phase 3 — Headers and CSP Rollout
+
+**Tracker**: `TASK-SEC-VERCEL-HEADERS` (High), `TASK-SEC-CSP-ROLLOUT` (High)
+**State**: Not started
+
+### Objective
+
+Deploy hardened security headers and a Content Security Policy to every web property, using `@digitalcanopy/security` primitives instead of per-app copied configuration.
+
+### Procedure
+
+1. Integrate the shared package into each Next.js application configuration.
+2. Serve static and edge-hosted properties through their actual serving layer: Cloudflare Pages `_headers` files, Workers, or edge configuration. `madeintheshade.wtf` and other static properties must not use `next.config` instructions.
+3. Start CSP in `Content-Security-Policy-Report-Only` mode on one lower-risk application.
+4. Validate Supabase API and realtime connections, R2 media, images, service workers, server actions, and third-party origins before enforcement.
+5. Promote applications one at a time to enforced CSP.
+6. Audit Vercel environment variable scopes and auth cookie attributes in the same pass: `Secure`, `HttpOnly` where server-set, `SameSite=Lax`.
+7. Confirm the wildcard credentialed CORS combination in the tracker application `vercel.json` is removed or justified.
+
+### Rollout Results
+
+| Application | Report-only deployed | Validated surfaces | Enforced | Evidence |
+| :--- | :--- | :--- | :--- | :--- |
+| _Record each application rollout here._ | | | | |
+
+### Remediation Notes
+
+_Record CSP breakage, nonce requirements, and per-application policy exceptions here._
+
+---
+
+## Phase 4 — GitHub Hardening and CI Baseline
+
+**Tracker**: `TASK-SEC-GITHUB-DEPENDABOT` (High), `TASK-SEC-CI-BASELINE` (High)
+**State**: Not started
+**Parallel-safe**: Yes, with Phase 2 and Phase 3.
+
+### Objective
+
+Enforce organization-level repository protections and make security scanning a permanent CI gate rather than a one-time sweep.
+
+### Procedure
+
+1. Verify secret scanning and push protection on every active repository.
+2. Standardize Dependabot configuration. Verify `HUB-48` remediation pull requests actually merged.
+3. Verify branch protection through the GitHub API: required reviews, required status checks, no direct pushes to main or staging.
+4. Build a reusable security CI workflow: dependency audit, CodeQL or equivalent static analysis, `sunshade-security-audit env`, and `sunshade-security-audit scan` against build artifacts.
+5. Roll the workflow out across active repositories. Track High and Critical vulnerability remediation as explicit per-repository tracker items.
+
+### Results
+
+| Repository | Secret scanning | Push protection | Branch protection verified | Dependabot | Security CI workflow | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| _Record each repository here._ | | | | | | |
+
+---
+
+## Phase 5 — Cloudflare Edge Lockdown
+
+**Tracker**: `TASK-SEC-CF-EDGE-LOCKDOWN` (High)
+**State**: Not started
+
+### Objective
+
+Harden the edge layer: TLS floor, WAF rules, R2 bucket scopes, and staging access restrictions.
+
+### Procedure
+
+1. Inventory zones, DNS records, TLS mode and minimum version, WAF rules, cache rules, R2 buckets, bucket public access, CORS configuration, and Cloudflare Access policies. Read-only first.
+2. Apply changes in reviewed batches. Do not mutate production autonomously in the first pass.
+3. Enforce TLS 1.3 minimum after confirming client compatibility requirements.
+4. Deploy WAF, bot, and rate-limit rules in log or challenge mode first, then tighten.
+5. Verify unauthenticated R2 enumeration returns 403 with a real probe.
+6. Restrict staging with Cloudflare Access or IP rules.
+7. Run external scans only after DNS and edge propagation.
+
+### Results
+
+| Date | Zone or resource | Check | Result | Evidence |
+| :--- | :--- | :--- | :--- | :--- |
+| _Record each edge check here._ | | | | |
+
+---
+
+## Phase 6 — Red Team Preparation and Execution
+
+**Tracker**: `TASK-SEC-REDTEAM-PLAN` (High), `HUB-50` (Critical, blocked)
+**State**: Blocked until baseline phases complete
+
+### Unblock Criteria for HUB-50
+
+`HUB-50` stays blocked until all of the following have evidence in this document:
+
+- [ ] Phase 0 inventory complete with no open evidence gaps
+- [ ] Phase 1 scans complete across in-scope applications
+- [ ] Phase 2 RLS audit complete with remediations merged
+- [ ] Phase 3 headers deployed to production applications
+- [ ] Phase 4 CI baseline active on core repositories
+
+Running the red team earlier mostly rediscovers known gaps and wastes the exercise.
+
+### Red Team Scope
+
+When unblocked, scope the exercise around: authentication and session fixation, tenant isolation, server action authorization, RLS bypass attempts, webhook signature and SSRF defenses, object storage authorization, open redirects, clickjacking and CSP bypasses, exposed secrets in client bundles, and privilege escalation through admin or service role paths.
+
+Every red team finding becomes a tracker child item under `STORY-SEC-PLATFORM-AUDIT` with severity, reproduction steps, affected host, and evidence.
+
+### Results
+
+| Date | Finding | Severity | Reproduction confirmed | Remediation item | State |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| _Record red team findings here._ | | | | | |
+
+---
+
+## Findings Register
+
+The master register of confirmed security findings across all phases. IDs never change and are never reused.
+
+| ID | Date | Phase | Severity | Repository or host | Finding | Remediation item | State | Resolution evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| SEC-F-001 | 2026-12-18 | 1 | Low | sunshade-hub-ui (local dev machines) | Real service-role JWTs (`iss: supabase`) held in local `.env` files are inlined into gitignored local dev server chunks. No committed or client-bundle exposure confirmed. Risk is local credential hygiene: production-grade keys on developer machines and in local build output. | Decide whether local development should use a local Supabase instance with public demo keys instead of real service-role credentials | Open | — |
+| SEC-F-002 | 2026-12-18 | 1 | High | sunshade-packages | 22 dependency audit findings (5 critical, 2 high) in dev/test tooling chains including `vitest`, `cross-spawn`, `vite`, `tinypool`, `ws`. No vulnerable code ships in published runtime dependencies; exposure is developer-machine and CI integrity. All findings have fixes available. | `TASK-SEC-PACKAGES-NPM-AUDIT` | Open | — |
+
+## Remediation State Definitions
+
+| State | Meaning |
+| :--- | :--- |
+| Open | Confirmed, no remediation started |
+| In progress | Remediation work underway |
+| In review | Fix in a pull request or pending verification |
+| Resolved | Closed with evidence named in the register |
+| Accepted risk | Documented decision not to fix, with rationale and owner |

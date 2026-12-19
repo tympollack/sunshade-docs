@@ -1,0 +1,36 @@
+---
+title: Security Program
+description: Security audit program overview, evidence rules, and document map for the SunShade ecosystem.
+---
+
+SunShade Systems runs one security program across every application. This section holds the audit plan, the ecosystem inventory, and the evidence those audits produce.
+
+## How the Program Works
+
+We audit in phases. Each phase produces written evidence before it closes. Every confirmed problem becomes a tracked remediation item. Nothing is marked fixed until evidence proves the fix.
+
+## Documents
+
+- [Security Audit Plan](/docs/security/audit-plan): The phased audit plan, evidence rules, results tables, and the findings register.
+- [Ecosystem Inventory](/docs/security/ecosystem-inventory): The authoritative matrix of repositories, applications, domains, and hosting platforms.
+
+## Tooling
+
+The published package `@digitalcanopy/security` provides shared audit primitives for the ecosystem:
+
+- Security header and Content Security Policy construction.
+- Public environment variable exposure checks.
+- Client bundle and static artifact secret scanning.
+- The `sunshade-security-audit` command line tool.
+
+Install it from npm as `@digitalcanopy/security`. The audit plan references it throughout.
+
+## Rules of Evidence
+
+Every audit result must follow these rules:
+
+1. **Record names, never values.** Reports may include variable names, file paths, finding kinds, and character offsets. Reports never include secret values.
+2. **Coverage counts.** A scan that examines zero files is a failed scan, not a passing one. Oversized skipped files count against coverage.
+3. **Real responses beat config inspection.** A passing result means a real probe or query returned the expected denial. Reading a policy file alone is supporting evidence, not proof.
+4. **Every finding gets an owner.** Confirmed findings enter the findings register in the audit plan with a severity, an owner, and a remediation state.
+5. **Staging evidence is labeled.** Evidence gathered against `-stag` hostnames is marked as staging evidence. Production closure requires production evidence.
