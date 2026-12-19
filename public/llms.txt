@@ -28,7 +28,7 @@
 - [SunShade Hub](https://docs.sunshade.icu/sunshade-hub-ui/llms-full.txt): Plain-language product brief and system boundaries for sunshade-hub-ui.
 - [SunShade Learn](https://docs.sunshade.icu/sunshade-learn/llms-full.txt): Documentation for SunShade Learn.
 - [SunShade Links](https://docs.sunshade.icu/sunshade-links/llms-full.txt): Documentation for SunShade Links.
-- [SunShade Packages (@digitalcanopy/ui@0.4.2)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
+- [SunShade Packages (@digitalcanopy/security@0.2.0)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
 - [SunShade Syndication](https://docs.sunshade.icu/sunshade-syndication/llms-full.txt): Plain-language product brief and system boundaries for sunshade-syndication.
 - [SunShade Tracker](https://docs.sunshade.icu/sunshade-tracker/llms-full.txt): Plain-language overview of SunShade Tracker, its hostnames, capabilities, and ecosystem relationships.
 - [Valerie (The Votary)](https://docs.sunshade.icu/valerie/llms-full.txt): The civic consensus engine of SunShade Systems. Valerie polls verified humans on live civic questions and compiles cross-spectrum agreement into public decrees.

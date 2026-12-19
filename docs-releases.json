@@ -27,7 +27,7 @@
   },
   "hub-admin-gateway": {
     "tag": "v0.0.0-unreleased",
-    "sha": "cdba4eb07e20b306cc23b90d0a3e438c75c56db0",
+    "sha": "a406e31e0d9c1f916f4bc7a2deee705f8961dcd4",
     "released_at": null
   },
   "lexshade": {
@@ -86,9 +86,9 @@
     "released_at": null
   },
   "sunshade-packages": {
-    "tag": "@digitalcanopy/ui@0.4.2",
-    "sha": "b271fc31c83e643dd7c55f3a854a17b706836b8e",
-    "released_at": "2026-12-15T05:48:46Z"
+    "tag": "@digitalcanopy/security@0.2.0",
+    "sha": "59a5aee4e445940f2d45c3c51dda7224fdbe7e9e",
+    "released_at": "2026-12-18T21:34:22Z"
   },
   "sunshade-syndication": {
     "tag": "v0.0.0-unreleased",
@@ -97,7 +97,7 @@
   },
   "sunshade-tracker": {
     "tag": "v0.0.0-unreleased",
-    "sha": "f885453ea7e252e8d31bb26c405ea2576f7116cb",
+    "sha": "17d0b0a67b8fe165fe274fe3b47c32f3a885f03c",
     "released_at": null
   },
   "valerie": {
