@@ -27,7 +27,7 @@
   },
   "hub-admin-gateway": {
     "tag": "v0.0.0-unreleased",
-    "sha": "a406e31e0d9c1f916f4bc7a2deee705f8961dcd4",
+    "sha": "16ed4bd6e79d528283c3b67c34d80a0a8f2e8632",
     "released_at": null
   },
   "lexshade": {
@@ -67,7 +67,7 @@
   },
   "sunshade-db-platform": {
     "tag": "v0.0.0-unreleased",
-    "sha": "fc24d6c4fee964171330b5fc4f19e4b506fc3c62",
+    "sha": "8488181ef4a343183d39543ba09327d19a385124",
     "released_at": null
   },
   "sunshade-hub-ui": {
@@ -86,9 +86,9 @@
     "released_at": null
   },
   "sunshade-packages": {
-    "tag": "@digitalcanopy/security@0.2.0",
-    "sha": "59a5aee4e445940f2d45c3c51dda7224fdbe7e9e",
-    "released_at": "2026-12-18T21:34:22Z"
+    "tag": "@digitalcanopy/ui@0.6.0",
+    "sha": "fd72b90422fd0789e16de385da7c5b4b41cdc9b4",
+    "released_at": "2026-12-20T23:57:13Z"
   },
   "sunshade-syndication": {
     "tag": "v0.0.0-unreleased",
