@@ -189,6 +189,7 @@ Prove that row level security protects every non-system table, that PostgREST ex
 ### Remediation Notes
 
 - 2026-12-19: `TASK-DB-SUITE-REPAIR-ROLE-IMPERSONATION` created (Critical, child of `STORY-DB-HYGIENE-AND-SQUASH`) to repair the broken impersonation idiom, JWT-claim convention mismatches, and pre-history data dependencies, then re-run the inconclusive security assertions for real. Confirmed exposures route here as findings.
+- 2026-12-22: `TASK-DB-BASELINE-SQUASH-REFACTOR` complete. Migration authority rewritten end-to-end: 217 hotfix migrations consolidated into 31 generated baseline files (per-schema topological order + extracted cross-schema bindings + recovered catalog objects: pg_cron jobs, realtime publications, auth.users triggers). Deployed to both environments with coordinated migration-history repair: staging (217 versions reverted, 31 applied, deploy re-run green) and production via promotion PR #208 (214 versions reverted, 31 applied, `db push --dry-run` reports up to date, deploy re-run green). Validation evidence: from-zero reset 0 errors, object parity 0 missing/0 extra across 24 schemas, harness 21/21 suites green. Archive at `supabase/migrations_archive_pre_v1/`; repair runbook in `scripts/squash/README.md`. Lint remediation for 17 pre-existing latent defects (incl. the silently-failing sftd purge cron) tracked in `TASK-DB-LINT-REMEDIATION`.
 
 _Record remediation decisions and migration links here. RLS remediation migrations belong only in `sunshade-db-platform`._
 
