@@ -14,8 +14,8 @@ This document is the master plan and living record for the SunShade platform sec
 | 0 | Ecosystem inventory | `TASK-SEC-AUDIT-INVENTORY` | In progress |
 | 1 | Read-only scanning sweep | `TASK-SEC-ENV-BUNDLE-SCAN`, `TASK-SEC-PACKAGES-NPM-AUDIT` | In progress |
 | 2 | Supabase RLS audit | `TASK-SEC-RLS-AUDIT-AUTOMATION`, `TASK-SEC-SUPABASE-RLS-AUDIT` | Not started |
-| 3 | Headers and CSP rollout | `TASK-SEC-VERCEL-HEADERS`, `TASK-SEC-CSP-ROLLOUT` | Not started |
-| 4 | GitHub hardening and CI baseline | `TASK-SEC-GITHUB-DEPENDABOT`, `TASK-SEC-CI-BASELINE` | Not started |
+| 3 | Headers and CSP rollout | `TASK-SEC-VERCEL-HEADERS`, `TASK-SEC-CSP-ROLLOUT` | In progress / In review |
+| 4 | GitHub hardening and CI baseline | `TASK-SEC-GITHUB-DEPENDABOT`, `TASK-SEC-CI-BASELINE` | In review |
 | 5 | Cloudflare edge lockdown | `TASK-SEC-CF-EDGE-LOCKDOWN` | Not started |
 | 6 | Red team preparation | `TASK-SEC-REDTEAM-PLAN`, `HUB-50` | Blocked |
 | — | Shared security package | `TASK-SEC-SHARED-PACKAGE` | Complete |
@@ -190,7 +190,7 @@ _Record remediation decisions and migration links here. RLS remediation migratio
 ## Phase 3 — Headers and CSP Rollout
 
 **Tracker**: `TASK-SEC-VERCEL-HEADERS` (High), `TASK-SEC-CSP-ROLLOUT` (High)
-**State**: Not started
+**State**: In review (non-CSP headers + Report-Only CSP PRs open); CSP enforcement pending live staging/prod validation
 
 ### Objective
 
@@ -208,20 +208,32 @@ Deploy hardened security headers and a Content Security Policy to every web prop
 
 ### Rollout Results
 
-| Application | Report-only deployed | Validated surfaces | Enforced | Evidence |
+| Application | Serving Layer | Report-Only PR | Scan Evidence | Enforced |
 | :--- | :--- | :--- | :--- | :--- |
-| _Record each application rollout here._ | | | | |
+| `sunshade-hub-ui` | Vercel (`apps/next/next.config.js`) | `sunshade-hub-ui#96` | 36 `.next/static` files, 0 findings; `env` 0 findings | Pending live validation (`SECURITY_CSP_REPORT_ONLY=false`) |
+| `sunshade-tracker` | Vercel (`next.config.mjs`, `vercel.json` CORS fixed) | `sunshade-tracker#220` | 96 `.next/static` files, 0 findings; `env` 0 findings | Pending live validation |
+| `hub-admin-gateway` | Vercel (`next.config.js`, `DENY` / `frame-ancestors 'none'`) | `hub-admin-gateway#81` | 39 `.next/static` files, 0 findings; `env` 0 findings | Pending live validation |
+| `cozy` | Vercel (`next.config.ts`, `withPWA` preserved) | `cozy#111` | 64 `.next/static` files, 0 findings; `env` 0 findings | Pending live validation |
+| `valerie` | Vercel (`next.config.ts`) | `valerie#95` | 23 `.next/static` files, 0 findings; `env` 0 findings | Pending live validation |
+| `sunshade-maps` | Vercel (`apps/maps-web/next.config.ts`, MapLibre/GIS origins) | `sunshade-maps#15` | 19 `.next/static` files, 0 findings | Pending live validation |
+| `sunshade-links` | Dashboard `next.config.mjs` + Edge Worker headers & `; Secure` cookie | `sunshade-links#45` | 24 `.next/static` files, 0 findings | Pending live validation |
+| `sunshade-learn` | Cloudflare Worker (`worker/index.ts`) + `public/_headers` | `sunshade-learn#15` | 3 `dist/` files, 0 findings | Pending live validation |
+| `sunshade-www` | Cloudflare Pages (`public/_headers`, HSTS added) | `sunshade-www#8` | 2 `dist/` files, 0 findings | Strict CSP already enforced live |
+| `madeintheshade` | Cloudflare Pages (`_headers`, static HTML/Functions) | `madeintheshade#12` | 4 HTML/function files, 0 findings | Pending live validation |
+| `sunshade-docs` | Cloudflare Pages (`public/_headers`) | This PR | Verified in PR build | Pending live validation |
 
 ### Remediation Notes
 
-_Record CSP breakage, nonce requirements, and per-application policy exceptions here._
+- Auth cookie audit on `sunshade-hub-ui`: `apps/next/utils/supabase/middleware.ts` and `server.ts` enforce `secure: true`, `sameSite: 'lax'`, `path: '/'` (root domain `.sunshade.icu`; non-HttpOnly per `@supabase/ssr` browser client contract). `apps/next/lib/auth/guestTokens.ts` sets `httpOnly: true`, `secure: !isLocalhost`, `sameSite: 'lax'`.
+- `sunshade-tracker/vercel.json` previously emitted `Access-Control-Allow-Origin: *` alongside `Access-Control-Allow-Credentials: true` on `/api/(.*)`. Removed in `sunshade-tracker#220` (`SEC-F-009`).
+- `madeintheshade` uses CDN-loaded Tailwind/Three.js/Chart.js/Plotly/Lucide/Toastify scripts with inline config; `Content-Security-Policy-Report-Only` includes exact observed CDN origins and `'unsafe-inline'` pending bundling refactor.
 
 ---
 
 ## Phase 4 — GitHub Hardening and CI Baseline
 
 **Tracker**: `TASK-SEC-GITHUB-DEPENDABOT` (High), `TASK-SEC-CI-BASELINE` (High)
-**State**: Not started
+**State**: In review
 **Parallel-safe**: Yes, with Phase 2 and Phase 3.
 
 ### Objective
@@ -238,9 +250,26 @@ Enforce organization-level repository protections and make security scanning a p
 
 ### Results
 
-| Repository | Secret scanning | Push protection | Branch protection verified | Dependabot | Security CI workflow | Evidence |
+Verified `HUB-48` PR merges on 2026-12-22: `hub-admin-gateway#65`, `sunshade-hub-ui#80`, `valerie#77`, `critterverse#6`, `speak-for-the-dead#12`, and `sunshade-tracker#189` are all `MERGED`.
+
+Merge order: merge `tympollack/sunshade-packages#81` through `staging` into `main` first so caller workflows referencing `tympollack/sunshade-packages/.github/workflows/security-baseline.yml@main` resolve.
+
+| Repository | Secret scanning | Push protection | Branch protection | Dependabot alerts / updates | Open alerts (crit/high/rtCrit/rtHigh) | Security CI PR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| _Record each repository here._ | | | | | | |
+| `sunshade-packages` | Enabled | Enabled | `main` & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 30 (5/4/0/0) | `sunshade-packages#81` (defines baseline) |
+| `sunshade-hub-ui` | Enabled | Enabled | `main` (1 rev) & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 148 (0/94/0/88) | `sunshade-hub-ui#96` |
+| `sunshade-db-platform` | N/A (Private Free) | N/A (Private Free) | HTTP 403 (Private Free) | 204 / `.github/dependabot.yml` | 0 (0/0/0/0) | `sunshade-db-platform#221` (gitleaks) |
+| `sunshade-docs` | Enabled | Enabled | `main` protected | 204 / Enabled + `.github/dependabot.yml` | 0 (0/0/0/0) | This PR |
+| `sunshade-tracker` | Enabled | Enabled | `main` & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 24 (0/5/0/5) | `sunshade-tracker#220` |
+| `sunshade-www` | Enabled | Enabled | `main` protected | 204 / Enabled + `.github/dependabot.yml` | 17 (3/4/0/1) | `sunshade-www#8` |
+| `hub-admin-gateway` | N/A (Private Free) | N/A (Private Free) | HTTP 403 (Private Free) | 204 / `.github/dependabot.yml` | 1 (0/1/0/0) | `hub-admin-gateway#81` (gitleaks) |
+| `cozy` | Enabled | Enabled | `main` (1 rev) & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 92 (7/41/5/30) | `cozy#111` |
+| `valerie` | Enabled | Enabled | `main` & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 129 (0/44/0/32) | `valerie#95` |
+| `sunshade-learn` | Enabled | Enabled | `main` & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 5 (2/0/0/0) | `sunshade-learn#15` |
+| `sunshade-links` | Enabled | Enabled | `main` & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 29 (7/4/4/4) | `sunshade-links#45` |
+| `sunshade-maps` | Enabled | Enabled | `main` & `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 31 (6/5/4/2) | `sunshade-maps#15` |
+| `sunshade-token-bounty-engine` | Enabled | Enabled | `staging` protected | 204 / Enabled + `.github/dependabot.yml` | 7 (3/1/0/1) | `sunshade-token-bounty-engine#7` |
+| `madeintheshade` | Enabled | Enabled | `main` protected | 204 / Enabled + `.github/dependabot.yml` | 0 (0/0/0/0) | `madeintheshade#12` |
 
 ---
 
@@ -310,6 +339,9 @@ The master register of confirmed security findings across all phases. IDs never 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | SEC-F-001 | 2026-12-18 | 1 | Low | sunshade-hub-ui (local dev machines) | Real service-role JWTs (`iss: supabase`) held in local `.env` files are inlined into gitignored local dev server chunks. No committed or client-bundle exposure confirmed. Risk is local credential hygiene: production-grade keys on developer machines and in local build output. | Decide whether local development should use a local Supabase instance with public demo keys instead of real service-role credentials | Open | — |
 | SEC-F-002 | 2026-12-18 | 1 | High | sunshade-packages | 22 dependency audit findings (5 critical, 2 high) in dev/test tooling chains including `vitest`, `cross-spawn`, `vite`, `tinypool`, `ws`. No vulnerable code ships in published runtime dependencies; exposure is developer-machine and CI integrity. All findings have fixes available. | `TASK-SEC-PACKAGES-NPM-AUDIT` | Open | — |
+| SEC-F-009 | 2026-12-22 | 3 | High | `sunshade-tracker` (`vercel.json`) | Wildcard `Access-Control-Allow-Origin: *` paired with `Access-Control-Allow-Credentials: true` on `/api/(.*)`. | `TASK-SEC-VERCEL-HEADERS` | In review | Removed in `sunshade-tracker#220` |
+| SEC-F-010 | 2026-12-22 | 4 | Critical | `cozy`, `sunshade-links`, `sunshade-maps` | Dependabot runtime-scoped critical advisories on `next` (`cozy`: 5 crit / 30 high; `sunshade-links`: 4 crit / 4 high; `sunshade-maps`: 4 crit / 2 high). Automated Dependabot PRs opened on `origin/dependabot/*`. | `TASK-SEC-GITHUB-DEPENDABOT` | Open | Triaged 2026-12-22 via paginated GitHub Dependabot API |
+| SEC-F-011 | 2026-12-22 | 4 | Moderate | `sunshade-db-platform`, `hub-admin-gateway` | Private repositories on personal GitHub Free plan return `security_and_analysis: null` and HTTP 403 on branch protection API. | `TASK-SEC-CI-BASELINE` | In review | Compensating pinned `gitleaks` CI secret scan opened in `sunshade-db-platform#221` and `hub-admin-gateway#81` |
 
 ## Remediation State Definitions
 
