@@ -27,7 +27,7 @@ Cells marked **unverified** have no confirming evidence yet. Unverified entries 
 | `sunshade-docs` | Documentation portal (this site) | Next.js 16.4.6 static export (Fumadocs) | Cloudflare Pages | `docs.sunshade.icu` | `docs-stag.sunshade.icu` | `out/` | `wrangler.jsonc` with `pages_build_output_dir: out`. |
 | `sunshade-tracker` | SunShade Tracker | Next.js 15.1.7 | Vercel | `track.sunshade.icu` | `track-stag.sunshade.icu` | `.next/` | Hub SSO plus workspace API keys. `vercel.json` carries wildcard API CORS combined with credentialed CORS; flagged for Phase 3 review. |
 | `sunshade-web` (GitHub repo `sunshade-www`) | Public website | Vite + React 19 | Cloudflare Pages | `www.sunshade.icu` | `www-stag.sunshade.icu` | `dist/` (unverified) | References Hub SSO. Confirm edge serving layer for headers. |
-| `hub-admin-gateway` | Admin gateway | Next.js 14.1.0 | Vercel | `admin.sunshade.icu` | unverified | `.next/` | Next.js major version is far behind the rest of the estate. Version currency is itself a finding candidate. |
+| `hub-admin-gateway` | Admin gateway | Next.js 16.4.6 | Vercel | `admin.sunshade.icu` | unverified | `.next/` | Upgraded from 14.1.0; verified in `package.json` 2026-12-22. |
 
 ## Tier B — Live Product Applications
 
