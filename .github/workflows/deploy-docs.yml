@@ -74,6 +74,16 @@ jobs:
         if: steps.release-check.outputs.has_changes != 'false'
         run: npm run build
 
+      - name: Scan built documentation artifacts for secrets
+        if: steps.release-check.outputs.has_changes != 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CLI_DIR="${RUNNER_TEMP}/sunshade-security-cli"
+          mkdir -p "${CLI_DIR}"
+          (cd "${CLI_DIR}" && npm install --prefix "${CLI_DIR}" --no-save --no-package-lock @digitalcanopy/security@0.2.0)
+          node "${CLI_DIR}/node_modules/@digitalcanopy/security/dist/cli.js" scan out --json
+
       - name: Check Living Binder reprint drift
         if: steps.release-check.outputs.has_changes != 'false' && github.event_name != 'pull_request'
         run: node scripts/check-binder-drift.mjs --notify-tracker
