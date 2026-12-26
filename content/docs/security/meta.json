@@ -3,6 +3,8 @@
   "pages": [
     "index",
     "audit-plan",
-    "ecosystem-inventory"
+    "ecosystem-inventory",
+    "dependency-remediation-2026-12",
+    "dependency-gardening"
   ]
 }

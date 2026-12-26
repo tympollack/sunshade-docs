@@ -1,0 +1,63 @@
+---
+title: Dependency Gardening
+description: The ongoing automation program that keeps dependency debt from accumulating between security events.
+---
+
+# Dependency Gardening
+
+Dependency debt accrues silently in lockfiles even when package.json is virtuous. The December 2026 remediation proved that manual cleanup works once and never scales. This page defines the automation program that replaces it. The program is tracked in EPIC-PKG-DEPENDENCY-GARDEN.
+
+The guiding principle: every class of dependency debt we fix manually is automatable, and the automation is cheaper than the second occurrence.
+
+## 1. The Weekly Garden Workflow
+
+Each repository gets a scheduled GitHub Actions workflow that runs weekly:
+
+1. `npm update` within existing semver ranges.
+2. `npm audit fix` for mechanical patches.
+3. Lockfile regeneration and install verification.
+4. Open a pull request labeled `deps-garden` with the audit diff in the body.
+
+Dependabot alone does not do this job. It ignores transitive-only staleness, and our configs cap it at two open PRs with major versions excluded. The garden catches what falls through those gaps.
+
+## 2. Auto-merge Low-risk Security Updates
+
+Patch and minor security PRs merge automatically once CI passes, without a human bottleneck. Major versions and grouped batch PRs still get human review.
+
+This is safe only when CI deserves trust. Our test suites have caught real behavior changes in dependency upgrades, so the suites earn the trust — but only after vacuous gates are repaired. A gate that cannot fail cannot be trusted to pass. Verify the gate before automating around it.
+
+## 3. Separate Production Signal from Development Noise
+
+`npm audit` treats a dev-server CVE the same as a production remote code execution. That trains everyone to ignore the output.
+
+- `npm audit --omit=dev` is the blocking CI gate. It measures what production actually serves.
+- The full audit runs as informational output.
+
+Alarm fatigue is a failure mode. Silence is not passing, and neither is noise.
+
+## 4. Align Core Versions Across Repositories
+
+The fast-moving core set — next, react, vitest, vite, supabase-js, typescript — should move in rough lockstep across repositories. Divergence turns one CVE into three different remediation projects with three different migration surfaces. The garden PRs make divergence visible. Acting on it is a deliberate choice, not an accident.
+
+## 5. Detect Abandonware Early
+
+When a dependency alert has no fix available, the dependency is the problem. The rule: no publish in eighteen months plus a unique architectural position (PWA, auth, payments) means a replacement evaluation ticket, not a shrug. Socket.dev already flags maintenance status in our PR chain — treat those flags as input to this rule.
+
+## 6. Overrides Are Debt With Sunset Dates
+
+Every package.json override gets a tracker ticket with a sunset condition. Garden PR descriptions list active overrides so they stay visible. Overrides pin us away from upstream fixes; they are scaffolding, not structure.
+
+Active register:
+
+| Repository | Override | Sunset ticket |
+|---|---|---|
+| cozy | serialize-javascript ^7.1.6 | TASK-COZY-NEXT-PWA-REPLACEMENT |
+| sunshade-tracker | postcss | TASK-TRK-POSTCSS-OVERRIDE-SUNSET |
+
+## 7. Line-ending Normalization
+
+Every repository carries `.gitattributes` with `* text=auto eol=lf`. Windows tooling reintroduces CRLF into exactly the files — lockfiles, migrations — where corruption is worst. One line per repo, zero ongoing cost. Tracked in TASK-PKG-GITATTRIBUTES-SWEEP.
+
+## What We Already Do That Is Worth Replicating
+
+The sunshade-packages dependency audit baseline check and the pre-push typecheck hooks are the template. Gates that actually gate. The lint toolchain rollout extends the same philosophy — see [Lint Toolchain](/docs/shared-architecture/lint-toolchain).

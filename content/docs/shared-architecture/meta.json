@@ -4,6 +4,7 @@
     "index",
     "auth-sso",
     "database-boundaries",
-    "new-repo-checklist"
+    "new-repo-checklist",
+    "lint-toolchain"
   ]
 }

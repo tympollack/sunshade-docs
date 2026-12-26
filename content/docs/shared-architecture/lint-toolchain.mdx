@@ -1,0 +1,58 @@
+---
+title: Lint Toolchain
+description: How linting works across the ecosystem — the shared config package, the staged strictness policy, and the measured state of every repository.
+---
+
+# Lint Toolchain
+
+Every repository lints, or it does not count. This page records the ecosystem lint architecture, the measured state of each repository as of December 2026, and the rollout plan. The work is tracked in STORY-PKG-SHARED-ESLINT-CONFIG, STORY-PKG-LINT-BACKLOG-BURNDOWN, and STORY-PKG-LINT-ROLLOUT-ECOSYSTEM.
+
+## The Architecture Decision
+
+We centralize configuration, not runtime code. The fifteen domain packages in sunshade-packages stay exactly as they are — their fault lines are real. What moves into a shared package is the lint config itself: `@digitalcanopy/eslint-config`.
+
+The alternative we rejected: copying a near-identical flat config into ten repositories. That shape guarantees drift. One package means one upgrade propagates everywhere — the same model `eslint-config-next` itself uses. A consumer that cannot upgrade yet breaks nothing at runtime; it simply lints against an older standard.
+
+A shared `@digitalcanopy/tsconfig` may follow the same pattern once the eslint rollout proves the consumption model. Tracked in TASK-PKG-TSCONFIG-SHARED.
+
+## The Toolchain Facts
+
+ESLint 9+ with flat config (`eslint.config.mjs`) is the standard. Next.js retired `next lint` — version 15 deprecated it, version 16 removed it. Framework rules come from `eslint-config-next`; TypeScript rules come from typescript-eslint. Legacy `.eslintrc.json` files are dead paper — nothing reads them.
+
+## The Staged Strictness Policy
+
+Owner decision, December 2026: strict everywhere, fix errors rather than suppress them. One refinement applies to react-hooks v7:
+
+- **Classic rules are errors**: `rules-of-hooks`, `exhaustive-deps`.
+- **Compiler-era rules are warnings**: `refs`, `purity`, `set-state-in-effect`, and the rest of the React Compiler diagnostics.
+
+The compiler-era rules catch genuine latent bugs — cascading renders from setState-in-effect are real performance pathology. They are not noise. But fixing them means rewriting hook architectures, not fixing hygiene. Each site needs individual judgment and carries regression risk in timing-sensitive UI code. We adopt them in stages because that is the honest sequence, and because the React team's own guidance treats them as gradual adoption. Promotion to error is tracked in TASK-PKG-REACT-COMPILER-PROMOTION.
+
+Hooks live in `.ts` files, not only `.tsx`. The react rules must cover both extensions or they miss most of the real hook surface.
+
+## Measured Repository State — December 2026
+
+| Repository | State |
+|---|---|
+| makerverse | Healthy. The only repo with eslint, config, and CI all working. |
+| sunshade-packages | Vacuous gate. `turbo run lint` passed while zero packages defined a lint script — turbo treats missing tasks as success. Measured backlog once wired: about 143 errors, concentrated in ui (77) and supabase (32). Burn-down in progress. |
+| cozy | Configured but broken in practice: 128 pre-existing errors, roughly 76 no-explicit-any plus react-compiler catches. Confirmed pre-existing by negative control against pristine staging. |
+| sunshade-tracker | eslint not installed at all. A legacy `.eslintrc.json` sits ignored. `npm run lint` errors out. Never really linted. |
+| lexshade, puk_huk, patchwork, pym-portal, pym-energy-web, sunshade-docs | Nothing installed. |
+| dart/python repositories | Need native equivalents (dart analyze, ruff), not eslint. Unmeasured. |
+
+## Lessons That Shaped the Rollout
+
+**A vacuous gate is worse than a broken one.** A broken gate complains. A vacuous gate lies — it reports green while checking nothing, and every verification built on it is hollow. When a quality gate passes suspiciously easily, verify that it verifies.
+
+**Missing-task success is the default.** Turbo treats a missing task as success. Any orchestrated gate must assert that the task actually ran — coverage counts, exactly as the security program's rules of evidence say.
+
+**Do not blind-delete control-character regexes.** The `no-control-regex` hits in links and notifications are intentional sanitizers stripping control bytes from user-facing URLs. The correct fix is a targeted eslint-disable comment with justification, or a safe restructure — never deletion.
+
+## The Rollout Sequence
+
+1. Build `@digitalcanopy/eslint-config` in sunshade-packages and burn down that repo's backlog first — the shared library everything consumes should not pretend.
+2. sunshade-tracker: install eslint fresh on the shared config, triage the first-pass backlog.
+3. cozy: burn down the 128 pre-existing errors.
+4. Roll out to the lintless repos, then wire blocking CI gates everywhere.
+5. Evaluate dart analyze and ruff equivalents for the non-JavaScript repositories.
