@@ -11,24 +11,23 @@
 
 ## Registered Applications
 
-- [Avatar Studio](https://docs.sunshade.icu/avatar-studio/llms-full.txt): Plain-language product brief and system boundaries for avatar-studio.
 - [Cozy](https://docs.sunshade.icu/cozy/llms-full.txt): Plain-language overview of the Cozy progressive web app, its domains, capabilities, and integrations.
-- [Critterverse](https://docs.sunshade.icu/critterverse/llms-full.txt): Plain-language product brief and system boundaries for critterverse.
+- [Critterverse](https://docs.sunshade.icu/critterverse/llms-full.txt): Documentation for Critterverse.
 - [Dart-Up](https://docs.sunshade.icu/dart-up-client/llms-full.txt): Plain-language product brief and system boundaries for dart-up.
-- [Finger Fever](https://docs.sunshade.icu/finger-fever/llms-full.txt): Plain-language product brief and system boundaries for finger-fever.
-- [LexShade](https://docs.sunshade.icu/lexshade/llms-full.txt): Plain-language product brief and system boundaries for lexshade.
+- [Finger Fever](https://docs.sunshade.icu/finger-fever/llms-full.txt): Documentation for Finger Fever.
+- [LexShade](https://docs.sunshade.icu/lexshade/llms-full.txt): Documentation for LexShade.
 - [Made In The Shade](https://docs.sunshade.icu/madeintheshade/llms-full.txt): Plain-language product brief and system boundaries for madeintheshade.
-- [Patchwork](https://docs.sunshade.icu/patchwork/llms-full.txt): Plain-language product brief and system boundaries for patchwork.
+- [Patchwork](https://docs.sunshade.icu/patchwork/llms-full.txt): Documentation for Patchwork.
 - [Pocket Pitch](https://docs.sunshade.icu/pocket-pitch/llms-full.txt): Plain-language product brief and system boundaries for pocket-pitch.
-- [Puk Huk](https://docs.sunshade.icu/puk-huk/llms-full.txt): Plain-language product brief and system boundaries for puk-huk.
+- [Puk Huk](https://docs.sunshade.icu/puk-huk/llms-full.txt): Documentation for Puk Huk.
 - [Pym Energy Triage](https://docs.sunshade.icu/pym-energy-triage/llms-full.txt): Documentation for Pym Energy Triage.
 - [Second Wind: A New War](https://docs.sunshade.icu/second-wind-a-new-war/llms-full.txt): Documentation for Second Wind: A New War.
-- [SunShade Admin Gateway](https://docs.sunshade.icu/hub-admin-gateway/llms-full.txt): Plain-language product brief and system boundaries for hub-admin-gateway.
+- [SunShade Admin Gateway](https://docs.sunshade.icu/hub-admin-gateway/llms-full.txt): Release-pegged documentation compiled from tympollack/hub-admin-gateway at v0.0.0-unreleased.
 - [SunShade DB Platform](https://docs.sunshade.icu/sunshade-db-platform/llms-full.txt): Plain-language product brief and system boundaries for sunshade-db-platform.
 - [SunShade Hub](https://docs.sunshade.icu/sunshade-hub-ui/llms-full.txt): Plain-language product brief and system boundaries for sunshade-hub-ui.
 - [SunShade Learn](https://docs.sunshade.icu/sunshade-learn/llms-full.txt): Documentation for SunShade Learn.
 - [SunShade Links](https://docs.sunshade.icu/sunshade-links/llms-full.txt): Documentation for SunShade Links.
-- [SunShade Packages (@digitalcanopy/ui@0.6.0)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
+- [SunShade Packages (@digitalcanopy/achievements@0.2.0)](https://docs.sunshade.icu/sunshade-packages/llms-full.txt): Plain-language product brief and system boundaries for sunshade-packages.
 - [SunShade Syndication](https://docs.sunshade.icu/sunshade-syndication/llms-full.txt): Plain-language product brief and system boundaries for sunshade-syndication.
 - [SunShade Tracker](https://docs.sunshade.icu/sunshade-tracker/llms-full.txt): Plain-language overview of SunShade Tracker, its hostnames, capabilities, and ecosystem relationships.
 - [Valerie (The Votary)](https://docs.sunshade.icu/valerie/llms-full.txt): The civic consensus engine of SunShade Systems. Valerie polls verified humans on live civic questions and compiles cross-spectrum agreement into public decrees.

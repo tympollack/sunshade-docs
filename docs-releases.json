@@ -7,42 +7,42 @@
   },
   "cozy": {
     "tag": "v0.0.0-unreleased",
-    "sha": "928cb2a9a5d3107f51be1f8113786804b5650b74",
+    "sha": "f8a8a85fcc9f0afaae1351550e114c75c80f0b6e",
     "released_at": null
   },
   "critterverse": {
     "tag": "v0.0.0-unreleased",
-    "sha": "2993ea9196b8f069b756f4933238b2e5432c3d63",
+    "sha": "7200f15475ea628474c7cde0fcf9b0115f2229e6",
     "released_at": null
   },
   "dart-up-client": {
     "tag": "v0.0.0-unreleased",
-    "sha": "a282082d1421e2da4db1be2d42431d14dc684f80",
+    "sha": "d0ad6cc004c9edc33dce262c46942c295f8f06d6",
     "released_at": null
   },
   "finger-fever": {
     "tag": "v0.0.0-unreleased",
-    "sha": "7b70e4bf8a4e21d9a0e21b0e4426a9b39a707b74",
+    "sha": "026f6120dec51daa7d5247201bc9612ef3893184",
     "released_at": null
   },
   "hub-admin-gateway": {
     "tag": "v0.0.0-unreleased",
-    "sha": "16ed4bd6e79d528283c3b67c34d80a0a8f2e8632",
+    "sha": "e054707bfeb08552a641be9c7da1cbc0413f0c40",
     "released_at": null
   },
   "lexshade": {
     "tag": "v0.0.0-unreleased",
-    "sha": "c7eebe61b43f34f5b2f3317b79f0da4dca216be9",
+    "sha": "4077dae91461e829540091b4b960f61634077165",
     "released_at": null
   },
   "madeintheshade": {
     "tag": "v0.0.0-unreleased",
-    "sha": "ca82e06275a8ddb4ffda22811d3828ae3d7b0004",
+    "sha": "ad7c10c2f2407c790260773fd2c69f722514de2f",
     "released_at": null
   },
   "patchwork": {
     "tag": "v0.0.0-unreleased",
-    "sha": "ede695f689e59d98519904fdfb661fc57d58c8ad",
+    "sha": "d7aea1d77430c25b8b9a1a71025c5cd80f4778cc",
     "released_at": null
   },
   "pocket-pitch": {
@@ -52,57 +52,57 @@
   },
   "puk-huk": {
     "tag": "v0.0.0-unreleased",
-    "sha": "4bba734f11f5e12f12f829ff058a4cd377474be2",
+    "sha": "b62132537a0a9c82d81c1e89aaf8dcd1f6febf3e",
     "released_at": null
   },
   "pym-energy-triage": {
     "tag": "v0.0.0-unreleased",
-    "sha": "2cc0cd31bbb8137908fdab6d375ee67b5bb65922",
+    "sha": "939275e162c85ac64619fedf3345d3441a649efb",
     "released_at": null
   },
   "second-wind-a-new-war": {
     "tag": "v0.0.0-unreleased",
-    "sha": "0977e8f7e7f95afeb06a3f8d7c77f0b07b5411d5",
+    "sha": "d18c89b4969c5e0afc23a23c332e774f99876819",
     "released_at": null
   },
   "sunshade-db-platform": {
     "tag": "v0.0.0-unreleased",
-    "sha": "8488181ef4a343183d39543ba09327d19a385124",
+    "sha": "6e74512b81180ae0a695bf50c730fe51734bdb01",
     "released_at": null
   },
   "sunshade-hub-ui": {
     "tag": "v0.0.0-unreleased",
-    "sha": "c77a49caa73b74a1f45ea61b3fd88e56e5714c67",
+    "sha": "87330fbac64ad9494bf0a992f412a2fce721198d",
     "released_at": null
   },
   "sunshade-learn": {
     "tag": "v0.0.0-unreleased",
-    "sha": "bf6820f97f5b1754878593468397b0c4c793d481",
+    "sha": "26e6106f0a1da26822cd35a79a88b79d5612fe91",
     "released_at": null
   },
   "sunshade-links": {
     "tag": "v0.0.0-unreleased",
-    "sha": "d6cd58a2d7427432fb0205d799ea5805db66a43c",
+    "sha": "74295099965cefcf2b485a4ff49e38ce820255cb",
     "released_at": null
   },
   "sunshade-packages": {
-    "tag": "@digitalcanopy/ui@0.6.0",
-    "sha": "fd72b90422fd0789e16de385da7c5b4b41cdc9b4",
-    "released_at": "2026-12-20T23:57:13Z"
+    "tag": "@digitalcanopy/achievements@0.2.0",
+    "sha": "965ea7883082166ae51b8af28bf8a3d7b0534846",
+    "released_at": "2026-12-26T06:24:58Z"
   },
   "sunshade-syndication": {
     "tag": "v0.0.0-unreleased",
-    "sha": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
+    "sha": "19c6a54c388c7af90157433ab68abcd1090f3ea5",
     "released_at": null
   },
   "sunshade-tracker": {
     "tag": "v0.0.0-unreleased",
-    "sha": "17d0b0a67b8fe165fe274fe3b47c32f3a885f03c",
+    "sha": "852a7a528bdf5c8018ec009126e82faa7d78f8af",
     "released_at": null
   },
   "valerie": {
     "tag": "v0.0.0-unreleased",
-    "sha": "8d22b1e5f231adfbefa4838623c18599f9a39e2a",
+    "sha": "260df9181e6f93ded97f79394423ba94ab09e7a2",
     "released_at": null
   }
 }
