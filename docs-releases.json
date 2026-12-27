@@ -17,7 +17,7 @@
   },
   "dart-up-client": {
     "tag": "v0.0.0-unreleased",
-    "sha": "a282082d1421e2da4db1be2d42431d14dc684f80",
+    "sha": "531606df78ea4d2c95fad4c1d5090b6dd43055f8",
     "released_at": null
   },
   "finger-fever": {
@@ -27,7 +27,7 @@
   },
   "hub-admin-gateway": {
     "tag": "v0.0.0-unreleased",
-    "sha": "a406e31e0d9c1f916f4bc7a2deee705f8961dcd4",
+    "sha": "f68f37fca7b946f128907f4ded24488e8f889e4d",
     "released_at": null
   },
   "lexshade": {
@@ -37,7 +37,7 @@
   },
   "madeintheshade": {
     "tag": "v0.0.0-unreleased",
-    "sha": "ca82e06275a8ddb4ffda22811d3828ae3d7b0004",
+    "sha": "4553f60610d9075bd6b89235b5dac51a40013b8c",
     "released_at": null
   },
   "patchwork": {
@@ -62,12 +62,12 @@
   },
   "second-wind-a-new-war": {
     "tag": "v0.0.0-unreleased",
-    "sha": "0977e8f7e7f95afeb06a3f8d7c77f0b07b5411d5",
+    "sha": "667a72a7c443a0d532deab0a2b7bc467b0776bdd",
     "released_at": null
   },
   "sunshade-db-platform": {
     "tag": "v0.0.0-unreleased",
-    "sha": "fc24d6c4fee964171330b5fc4f19e4b506fc3c62",
+    "sha": "c8456ca917ed2dd31770304fc4833ed3a433e1bc",
     "released_at": null
   },
   "sunshade-hub-ui": {
@@ -86,18 +86,18 @@
     "released_at": null
   },
   "sunshade-packages": {
-    "tag": "@digitalcanopy/security@0.2.0",
-    "sha": "59a5aee4e445940f2d45c3c51dda7224fdbe7e9e",
-    "released_at": "2026-12-18T21:34:22Z"
+    "tag": "@digitalcanopy/achievements@0.2.0",
+    "sha": "965ea7883082166ae51b8af28bf8a3d7b0534846",
+    "released_at": "2026-12-26T06:24:58Z"
   },
   "sunshade-syndication": {
     "tag": "v0.0.0-unreleased",
-    "sha": "d1dc63a247b834807308a9be3a2a33ff56ab2255",
+    "sha": "b64445d35d854f96a41e1c95e2454eef8f64d337",
     "released_at": null
   },
   "sunshade-tracker": {
     "tag": "v0.0.0-unreleased",
-    "sha": "17d0b0a67b8fe165fe274fe3b47c32f3a885f03c",
+    "sha": "a49abaf505e7698d316de64cd2907ff1d9c305b0",
     "released_at": null
   },
   "valerie": {

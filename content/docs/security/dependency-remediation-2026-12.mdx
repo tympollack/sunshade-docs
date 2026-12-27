@@ -56,3 +56,19 @@ Python file edits on Windows reintroduce CRLF line endings into JSON and lockfil
 Dependabot PR #122 in sunshade-packages had merged to `main` instead of `staging`, leaving staging vulnerable even though the PR looked merged. The branch a security PR targets is part of the fix. Verify the merge target, then verify the target branch actually carries the fix.
 
 Merging staging into remediation branches twice reintroduced vulnerable lockfile pins. After any merge during dependency work, re-run the audit before trusting the tree.
+
+## hub-ui Addendum: Peer-Conflict Topology (2026-12-27)
+
+hub-ui's 100-alert remediation surfaced a failure class the other repos did not: **the tree only resolved at all through lockfile inertia**. `react-native-web@0.19` peers react ^18-only in a react-19 repo, so any fresh resolution was a hard peer conflict. Symptoms cascaded: duplicate react copies (19.2.7 hoisted + 19.3.1 nested) causing mass `Cannot read properties of null (reading 'useState')` hook-null test failures, and a phantom nested react-native 0.89.1 dragging its newer codegen types into typecheck of `@digitalcanopy/ui` source.
+
+Lessons that generalize:
+
+**Duplicate react copies are the first suspect in hook-null failures.** `npm ls react` before anything else. The fix is a single hoisted copy — exact pins plus react as a root devDependency, which forces hoisting where overrides demonstrably do not.
+
+**npm overrides do not reliably reach peer-driven resolution.** Three times in one session an override was inert until the tree was re-resolved from scratch. npm's incremental install validates lazily against `node_modules/.package-lock.json` — when resolution misbehaves, `rm -rf node_modules package-lock.json && npm install` is the only deterministic instrument. It is also the correct garden operation: all staleness is purged by definition.
+
+**Removing an app from a monorepo leaves its peer-control behind.** hub-ui's expo app pinned react-native as a direct dependency. When the app was deleted, nothing controlled the react-native peer version, and it floated to whatever resolution noise produced. If a peer is non-optional in the tree (react-native is, via React Navigation), someone must own its version explicitly.
+
+**Ecosystem version alignment is diagnostic gold.** The react-native-web fix was visible because links-dashboard already ran 0.21.3 with react 19 successfully. When one repo solves a compatibility problem, the others inherit the answer for free — but only if someone looks.
+
+**Upstream-type removal can block security upgrades.** react-native-reanimated 4.9 (the semver ReDoS fix) requires react-native 0.87+ types, which removed `StyleSheet.absoluteFillObject` — still used by every published `@digitalcanopy/ui`. The security fix is hostage to an upstream type migration in our own package. Accepted-residual documentation (3 moderate dev-time advisories) plus a tracked upstream story is the honest end state; the alternative is type shims, which are strictly worse debt.
