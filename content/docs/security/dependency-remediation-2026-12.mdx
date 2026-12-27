@@ -72,3 +72,13 @@ Lessons that generalize:
 **Ecosystem version alignment is diagnostic gold.** The react-native-web fix was visible because links-dashboard already ran 0.21.3 with react 19 successfully. When one repo solves a compatibility problem, the others inherit the answer for free — but only if someone looks.
 
 **Upstream-type removal can block security upgrades.** react-native-reanimated 4.9 (the semver ReDoS fix) requires react-native 0.87+ types, which removed `StyleSheet.absoluteFillObject` — still used by every published `@digitalcanopy/ui`. The security fix is hostage to an upstream type migration in our own package. Accepted-residual documentation (3 moderate dev-time advisories) plus a tracked upstream story is the honest end state; the alternative is type shims, which are strictly worse debt.
+
+## valerie Addendum: Dead-Code Overrides and Multi-Manifest Repos (2026-12-27)
+
+valerie's 100 alerts spread across **two independent lockfiles** (root + `workers/valerie-herald-cron`). Multi-manifest repos need per-manifest triage: the worker's 18 alerts were all wrangler-chain dev tooling, cleared by aligning to the wrangler 4 version already proven in links-edge-worker.
+
+New pattern: **the reachability-justified override.** The react-email chain is upstream-blocked (`@react-email/components` latest pins render 2.0.6 exactly; html-to-text caps htmlparser2 which caps domutils below the patched floor). Before rejecting an override that crosses a major version, check whether the vulnerable chain executes at all: valerie's `render()` call sites never pass `plainText`, so the html-to-text/htmlparser2/domutils chain is dead code in practice. An override crossing a major in provably dead code carries zero behavioral risk — the failure mode (API incompatibility) can only manifest if someone invokes the path, and the test suite guards the invocation sites. Document the reachability analysis in the commit and the sunset condition in a tracker ticket.
+
+**`.gitignore` anchoring matters in multi-package repos.** `/node_modules` (anchored) matches only the root; nested package node_modules remain trackable. valerie's worker node_modules was swept into a commit — caught only because a 106MB workerd.exe exceeded GitHub's file-size limit on push. Use unanchored `node_modules` unless a specific nested tree must be tracked.
+
+**Deno edge functions are invisible to npm-centric scanning.** supabase/functions carry their own deno.lock dependency trees; dependabot does not cover them unless explicitly configured. Added to the enablement sweep scope.
