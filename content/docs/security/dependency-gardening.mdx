@@ -61,3 +61,17 @@ Every repository carries `.gitattributes` with `* text=auto eol=lf`. Windows too
 ## What We Already Do That Is Worth Replicating
 
 The sunshade-packages dependency audit baseline check and the pre-push typecheck hooks are the template. Gates that actually gate. The lint toolchain rollout extends the same philosophy — see [Lint Toolchain](/docs/shared-architecture/lint-toolchain).
+
+## 8. Dependabot Must Actually Be Watching (2027-01 Sweep)
+
+The 2027-01 enablement sweep established the ecosystem-wide baseline. The findings that shaped it are permanent lessons:
+
+**GitHub reads dependabot config only from the default branch.** Nine repos carried carefully-written configs on `staging` while `main` remained the default — those configs were completely inert. Silence was not passing; it was absence. Resolution: the default branch is now `staging` in the 22 active repos that have one, reconciling the staging-first flow with GitHub's hard-coded behavior. Five repos (pocket-pitch, sunshade-cast, sunshade-icu-info, sunshade-syndication, sunshade-token-bounty-engine) already ran this topology and validated the precedent.
+
+**`target-branch` pointing at a non-default branch disables config options for security updates.** Groups, ignore rules, and PR limits silently apply only to version updates; security PRs open against the default branch with factory behavior. The `security-weekly` group in the original template was dead config in every repo that carried it. Post-flip, `target-branch` is redundant and has been removed everywhere — grouping now governs security and version updates alike, and both open against staging. Verified live: grouped security PRs (`bump undici and wrangler in the security-weekly group`) opened against `staging` within hours of the sweep.
+
+**Disabled alerts are invisible risk.** Thirteen active repos had vulnerability alerts entirely off — lexshade, patchwork, makerverse, pym-portal, and sunshade-cast among them. All now have alerts and automated security fixes enabled. When auditing a repo's security posture, the first check is not the alert count but whether alerting exists at all.
+
+**Coverage gaps that remain:** `deno.lock` files (valerie's edge functions) are invisible to dependabot — Deno is not a supported ecosystem. Repos without staging branches (madeintheshade, sunshade-docs, sunshade-www) keep main-directed configs, correct for their deploy topology. `sunshade-db-platform` AGENTS.md non-negotiables apply to any migration work dependabot PRs may touch downstream.
+
+The sweep's operational record lives in TASK-PKG-DEPENDABOT-ENABLEMENT-SWEEP. One process note: `gh api` returns process exit codes, not HTTP status — a verification script that checks `returncode in (200, 201)` misreports every success as failure. Check `returncode == 0`.
