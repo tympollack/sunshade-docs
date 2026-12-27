@@ -75,3 +75,39 @@ The 2027-01 enablement sweep established the ecosystem-wide baseline. The findin
 **Coverage gaps that remain:** `deno.lock` files (valerie's edge functions) are invisible to dependabot — Deno is not a supported ecosystem. Repos without staging branches (madeintheshade, sunshade-docs, sunshade-www) keep main-directed configs, correct for their deploy topology. `sunshade-db-platform` AGENTS.md non-negotiables apply to any migration work dependabot PRs may touch downstream.
 
 The sweep's operational record lives in TASK-PKG-DEPENDABOT-ENABLEMENT-SWEEP. One process note: `gh api` returns process exit codes, not HTTP status — a verification script that checks `returncode in (200, 201)` misreports every success as failure. Check `returncode == 0`.
+
+
+## 9. 0.x Semver Is a Breaking-Change Blind Spot (2027-01 Garden Flush)
+
+The first organic garden flush surfaced a structural gap in the ignore-major
+rule: **semver-minor bumps in 0.x packages are breaking changes**, and the
+`version-update:semver-major` ignore does not catch them. Dependabot proposed
+react-native 0.83.6→0.89.1 in patchwork as a "minor" — in the RN/metro
+toolchain that is six breaking releases. react-native is now ignore-ruled in
+patchwork across all update types with the documented rationale: RN versions
+are locked to the Expo SDK and move only with deliberate SDK upgrade projects.
+
+The general rule: **any dependency whose major version is 0 should be treated
+as if its minors are majors** when deciding ignore rules. Candidates for
+explicit rules are dependencies with ecosystem-coupled release trains —
+react-native/Expo is the canonical example; metro, reanimated, and worklets
+move in lockstep with it.
+
+Other 2027-01 flush lessons:
+
+- **Dependabot security fragments are individually unmergeable in toolchain
+  clusters.** One-PR-per-advisory means the vitest chain arrived as four PRs
+  that each ERESOLVEd — no fragment carried a coherent version set
+  (@vitejs/plugin-react caps vite ^7 while vitest 5.1.2 peers ^6.4+). The
+  correct response is a coherent manual remediation PR with the proven
+  version set, closing the fragments. The security-weekly group prevents
+  recurrence for PRs opened after the config landed.
+- **Lockstep-release families must move atomically.** fumadocs core/base-ui
+  exact-peer each other per release; a group that advances one without the
+  other produces an unresolvable tree. Same class as react-native/Expo.
+- **Dependabot can ship a lockfile out of sync with its own manifest edits**
+  (sunshade-learn #17) — npm ci fails before any verification. Supersede
+  manually rather than attempting repair.
+- jest-dom 8 requires the `/vitest` entry import for matcher type
+  registration; vitest 5 configs should import defineConfig from
+  vitest/config. Both are part of the proven vitest 5 migration playbook.
