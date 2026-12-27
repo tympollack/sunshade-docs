@@ -56,3 +56,32 @@ Hooks live in `.ts` files, not only `.tsx`. The react rules must cover both exte
 3. cozy: burn down the 128 pre-existing errors.
 4. Roll out to the lintless repos, then wire blocking CI gates everywhere.
 5. Evaluate dart analyze and ruff equivalents for the non-JavaScript repositories.
+
+## The Rollout Template — proven December 2026
+
+Landed in sunshade-tracker (#252) and cozy. The sequence per repository:
+
+1. **Install the toolchain**: `eslint@^10`, `@digitalcanopy/eslint-config@^0.1.0`, and for Next.js repos `eslint-config-next` (latest — its peer range is `eslint >=9`, so 10 satisfies it). If npm deadlocks on an incremental upgrade from eslint 9 with an ERESOLVE against `@eslint-community/eslint-utils` union ranges, the declarative fix is a self-referencing override in package.json: `"overrides": { "eslint": "$eslint" }`. Fresh installs do not hit the deadlock; only upgrades of an existing eslint-9 lockfile do.
+2. **Compose the config**: framework rules first (`eslint-config-next/core-web-vitals` + `/typescript` — both are flat-config native in v16), then `...react` from the shared config, then the repo's staged-burndown override block, then ignores. Repo-specific rules (max-lines budgets, per-file relaxations) stay — they layer between the shared config and the staged block.
+3. **Measure the baseline**: `npx eslint . --format json` before touching anything. Record per-rule error counts in the config comments — they become the burndown ledger.
+4. **Autofix, then fix the strict set by hand**: `--fix` clears little (prefer-const mostly). The remaining strict errors are usually small in count and high in value — the never-linted repos surface real bugs here (async promise executors risking unhandled rejections, useless catches hiding error-shape intent, `<a>` instead of Link breaking client navigation).
+5. **Stage the judgment-call rules at warn**: `no-explicit-any` (architectural — needs real type definitions), `no-unused-vars` (each site is dead-code-vs-latent-bug judgment), `no-empty`, `react-hooks/exhaustive-deps` (timing-sensitive), `no-useless-assignment` (control-flow-subtle), `react/no-unescaped-entities`. Preserve the underscore-convention options object when re-severing `no-unused-vars` — writing plain `'warn'` drops the ignore patterns and inflates the count.
+6. **Ratchet**: the lint script carries `eslint --max-warnings <exact measured count>`. Debt can shrink, never grow. Fixes never fail the gate; only additions do. Dependabot bumps cannot flake it because warning counts are a function of source, not dependencies — the eslint plugins themselves are the only exception, and bumping them is deliberate work that includes adjusting the ratchet.
+7. **Wire CI**: one lint step in the repo's verify job, same shell shape as the typecheck step.
+8. **Verify everything**: tsc, full test suite, production build. The eslint-disable comments are load-bearing — indentation does not matter but the line before the target must be the directive itself.
+
+### Justified-disable precedents
+
+Targeted disables carry inline rationale comments. Established legitimate cases:
+
+- **Cross-context defensive hook wrappers** (`typeof NextNav.usePathname === 'function'` guards): the conditional is stable per-runtime; the wrapper exists so components render outside the App Router in tests.
+- **Control-character regexes** (`/[\u0000-\u001F\u007F]/`): intentional sanitizers stripping control bytes from user-facing URLs. Documented since the first rollout — never blind-delete.
+- **CJS-only config interop**: `require()` in next.config.ts / tailwind.config.ts when the consumed package ships CommonJS deliberately (next-pwa, tailwind presets).
+- **Closure-capture-before-assignment** in tests (`let rerenderFn!:` patterns): prefer-const cannot see callback timing.
+
+### Lessons
+
+- **`next lint` is dead paper.** Any repo whose lint script is `next lint` does not lint at all — Next removed the command in v15/16. This was the tracker's exact failure mode: a lint script that errors out, invisible because nothing called it.
+- **The first-ever lint pass on a real codebase finds real bugs**, not style violations. Tracker's 20 strict fixes included test promise-executor anti-patterns that risked unhandled rejections.
+- **Regex escape fixes need care about position.** In `/^\/[...@\/?#-]*$/` the leading `\/` is mandatory (an unescaped `/` outside a character class terminates the literal) but the in-class `\/` is useless (class-aware lexing). eslint reports only the in-class one — read the column, not just the line.
+- **npm `\1`-style backreferences in heredoc-piped python get mangled by shell and string-parsing layers.** Write scripts to files with raw strings; verify regex surgery by reading the result, never by exit code alone.
