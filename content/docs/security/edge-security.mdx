@@ -20,13 +20,23 @@ Every DNS record in a Cloudflare zone is either **proxied** (orange-cloud) or **
 
 **DNS-only means Cloudflare is just a nameserver for that record.** Nothing configured in the zone — not WAF rules, not TLS settings, not Access policies — has any effect on traffic to that host.
 
-### The current split and why it matters
+### The current split is vendor-recommended architecture, not a mistake
 
-As of the 2026-12-28 inventory, the crown-jewel applications are DNS-only records pointing at Vercel: `hub`, `cozy`, `admin`, `maps`, `make`, and their staging twins. The Cloudflare-protected hosts are the Pages/Workers properties: `docs`, `learn`, `links`, `avatar`, `assets`, `cdn`, `dartup`, `fingerfever`, `patchwork`, `www`. Consequences:
+As of the 2026-12-28 inventory, the crown-jewel applications are DNS-only records pointing at Vercel: `hub`, `cozy`, `admin`, `maps`, `make`, and their staging twins. The Cloudflare-proxied hosts are the Pages/Workers properties: `docs`, `learn`, `links`, `avatar`, `assets`, `cdn`, `dartup`, `fingerfever`, `patchwork`, `www`. The entire `votary.app` zone is DNS-only.
 
-- The SSO identity provider (`hub.sunshade.icu`) currently receives **no** Cloudflare WAF, rate-limit, or bot protection. Its edge security is whatever Vercel provides by default.
-- The entire `votary.app` zone is DNS-only. Zone settings there are cosmetic; Valerie's edge security comes entirely from her hosting layer.
-- Any WAF or rate-limit batch in the edge lockdown story protects only the proxied population unless records are deliberately re-pointed through the proxy — an architectural decision with real tradeoffs (Vercel features sometimes behave differently behind a proxy), not a casual toggle.
+This split is **correct and intentional-shaped**: Vercel recommends connecting visitors directly to their CDN because proxying hides client IPs from the Vercel Firewall, breaks instant cache invalidation, and adds a hop — and Cloudflare's own guidance agrees that SaaS-hosted sites should be DNS-only unless the platform explicitly supports proxying. Do not orange-cloud Vercel hosts as a reflex. The tradeoffs are real in both directions and any change is an architecture review, not a hardening tweak.
+
+### The consequence: a two-layer edge estate, and both layers need management
+
+The security responsibility does not disappear for DNS-only hosts — it moves to the hosting platform. The estate therefore has two edge-management tracks:
+
+| | Cloudflare track | Vercel track |
+| :--- | :--- | :--- |
+| Protects | proxied hosts (docs, learn, links, avatar, assets, cdn, dartup, fingerfever, patchwork, www + pymenergy.com) | direct hosts (hub, cozy, track, valerie/votary.app, admin, maps, make + staging twins) |
+| Tooling | zone WAF, rate limits, bot rules, Access | Vercel Firewall: WAF custom rules, rate limiting, bot managed rulesets |
+| State as of 2026-12-28 | batch 1 enforced (TLS floor, HSTS); WAF batch pending | **unmanaged** — platform defaults only |
+
+Vercel plan reality (Hobby tier, confirmed 2026-12-28): rate limiting and the Bot Protection managed ruleset are available on all plans — but Bot Protection ships **off by default**. Hobby allows only 3 custom firewall rules and 10 IP blocks per project, and has **no System Bypass Rules and no OWASP managed ruleset** (both are paid-tier features). The practical meaning: machine-consumer exemptions on the Vercel side cannot use the sanctioned bypass mechanism, so enforcement there must key on header-matching custom rules — of which there are only three per project. Vercel-side hardening batches must be designed around that budget.
 
 Mail-related records (`mail.`, `bounces.`, `links.mail.`, `rbounces.`) are DNS-only on purpose. Never proxy mail infrastructure.
 
