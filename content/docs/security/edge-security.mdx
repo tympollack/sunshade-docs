@@ -1,0 +1,111 @@
+---
+title: Edge Security Standards
+description: Canonical Cloudflare edge security model for all SunShade zones — the proxied-versus-direct split, enforced standards, and verification procedures.
+---
+
+This document is the authoritative reference for how SunShade edge security works and the standards every zone and hostname must meet. It exists because the edge layer has non-obvious behavior that has already caused one production incident. Read this before touching DNS records, zone settings, R2 buckets, or anything that machine consumers probe.
+
+## The One Thing Everyone Must Understand: Proxied vs DNS-Only
+
+Every DNS record in a Cloudflare zone is either **proxied** (orange-cloud) or **DNS-only** (grey-cloud). This single flag decides whether any Cloudflare security feature applies to the host at all.
+
+| | Proxied | DNS-only |
+| :--- | :--- | :--- |
+| Traffic path | Client → Cloudflare edge → origin | Client → origin directly |
+| Zone TLS floor applies | yes | **no** |
+| Zone HSTS applies | yes | **no** |
+| WAF, bot rules, rate limiting protect it | yes | **no** |
+| Cloudflare Access can gate it | yes | **no** |
+| Security is enforced by | Cloudflare zone config | the hosting platform (Vercel, etc.) |
+
+**DNS-only means Cloudflare is just a nameserver for that record.** Nothing configured in the zone — not WAF rules, not TLS settings, not Access policies — has any effect on traffic to that host.
+
+### The current split and why it matters
+
+As of the 2026-12-28 inventory, the crown-jewel applications are DNS-only records pointing at Vercel: `hub`, `cozy`, `admin`, `maps`, `make`, and their staging twins. The Cloudflare-protected hosts are the Pages/Workers properties: `docs`, `learn`, `links`, `avatar`, `assets`, `cdn`, `dartup`, `fingerfever`, `patchwork`, `www`. Consequences:
+
+- The SSO identity provider (`hub.sunshade.icu`) currently receives **no** Cloudflare WAF, rate-limit, or bot protection. Its edge security is whatever Vercel provides by default.
+- The entire `votary.app` zone is DNS-only. Zone settings there are cosmetic; Valerie's edge security comes entirely from her hosting layer.
+- Any WAF or rate-limit batch in the edge lockdown story protects only the proxied population unless records are deliberately re-pointed through the proxy — an architectural decision with real tradeoffs (Vercel features sometimes behave differently behind a proxy), not a casual toggle.
+
+Mail-related records (`mail.`, `bounces.`, `links.mail.`, `rbounces.`) are DNS-only on purpose. Never proxy mail infrastructure.
+
+## Zone Inventory
+
+| Zone | Serves | Plan |
+| :--- | :--- | :--- |
+| `sunshade.icu` | the SunShade product ecosystem | Free |
+| `pymenergy.com` | PYM Energy client portal | Free |
+| `votary.app` | Valerie production domain (confirmed 2026-12-28) | Free |
+| `madeintheshade.wtf` | Made in the Shade marketing site | Free |
+| `lexshade.org` | legacy brand property (`app.lexshade.org` only) | Free |
+| `lightstonedynamics.com` | business entity property | Free |
+
+All zones are on the free plan, which constrains what security tooling is available (see the Bot Fight Mode lesson below).
+
+## Enforced Standards (batch 1, applied and verified 2026-12-28)
+
+These are live on all six zones. Do not revert them. Exceptions require a tracker-linked reason.
+
+1. **Minimum TLS version 1.2, zone-wide.** Verified by OpenSSL probe: TLS 1.0 and 1.1 handshakes are refused on every proxied host; TLS 1.2 and 1.3 are accepted. Do not raise the floor to 1.3-only without a client-compatibility review — 1.2 remains the broad-compatibility standard.
+2. **Zone-wide HSTS**: `max-age=31536000; includeSubDomains; preload`, plus the zone `nosniff` toggle. Verified by header probe on all proxied hosts. The `includeSubDomains` directive is a standing commitment: **every current and future subdomain must serve valid HTTPS**. Before decommissioning or repurposing a subdomain, confirm it does not strand HTTP-only traffic — there is no downgrade path users will ever see.
+3. **HSTS belongs at the edge, not just the app.** Before batch 1, HSTS existed only where individual apps emitted it, which left every Cloudflare-native host (docs, learn, links, avatar) without it. Zone-level HSTS covers hosts that do not yet exist, for free. New applications may still emit their own HSTS — matching directives do not conflict.
+
+## R2 Object Storage Rules
+
+Verified state as of 2026-12-28:
+
+| Bucket | Public exposure | Verdict |
+| :--- | :--- | :--- |
+| `pym-portal-evidence` (+`-stag`) | none — no custom domain, no dev URL | correct: client evidence is sensitive |
+| `patchwork-ports` (+`-stag`) | none | correct |
+| `cozy-images` (+`-stag`) | custom domain `cozy-images-prod.sunshade.icu` | intentional public-read CDN |
+| `sunshade-public-assets` | custom domains `assets` + `cdn.sunshade.icu` | intentional public-read CDN |
+
+The rules going forward:
+
+1. **Sensitive buckets never get public access** — no custom domain, no r2.dev dev URL, no public bucket policy. Evidence files, user uploads with access control, and anything behind application-level authorization are served through workers that enforce it.
+2. **Public buckets must resist enumeration.** Verified behavior: uniform 404 for root, S3-style `?list-type=2` probes, and nonexistent keys — no XML listings, no oracle differences between missing keys and missing buckets. Any new public bucket must pass the same probe battery before going live.
+3. Naming matters: the `-stag` suffix is the staging twin convention. Staging buckets follow the same exposure rules as production.
+
+## Hard Lessons Already Paid For
+
+### Free-plan Bot Fight Mode cannot be bypassed — period
+
+Bot Fight Mode on the free plan runs outside the Ruleset Engine. Skip rules, allow rules, and custom WAF rules have **no effect** on it (documented Cloudflare behavior). It cost the pym-portal project every deploy verification since inception before being diagnosed: GitHub Actions' Azure egress IPs are hard-blocked heuristically, Vercel serverless IPs flap at the reputation boundary, and residential IPs pass — so the failure looks flaky unless you probe from all three positions.
+
+**Decision rule**: on free-plan zones that serve machine consumers, leave Bot Fight Mode **off** (it is currently off on `pymenergy.com` for this reason) and accept the noise, or upgrade the zone. Do not burn time tuning custom rules against it; they cannot work.
+
+### Machine consumers are datacenter traffic and bot filtering knows it
+
+Deploy smoke tests (GitHub Actions/Azure), the admin gateway health probes (Vercel serverless), and any CI-originated verification are datacenter traffic by origin. Any bot heuristic, rate limit, or challenge layer deployed at the edge **will** eventually catch them. Every edge control rollout must answer: what does this do to the smoke test and the gateway probe? If a probe endpoint needs protection exceptions, the exception mechanism must be one that actually works on the zone's plan — see above.
+
+### Do not trust curl for TLS version probing on Windows
+
+The Windows curl build uses Schannel, which silently ignores `--tlsv`/`--tls-max` constraints and will happily report success for a TLS version the server refuses. TLS floor verification on Windows must use Python's `ssl` module (OpenSSL-backed) with explicit `minimum_version`/`maximum_version` and `ALL:@SECLEVEL=0` ciphers for legacy probes. The procedure is embedded in the audit evidence for 2026-12-28 and should be copied verbatim.
+
+## Staging Exposure — Known Open Item
+
+As of 2026-12-28 there are **zero Cloudflare Access applications** and eight staging hosts return HTTP 200 to the unauthenticated internet: `hub-stag`, `track-stag`, `cozy-stag`, `learn-stag`, `links-stag`, `staging-links`, `valerie-stag` (sunshade.icu) and `portal-stag` (pymenergy.com).
+
+This is a deliberate-shape gap, not an oversight: the admin gateway and deploy smoke tests are machine consumers of exactly those hosts. The correct restriction is Cloudflare Access with **service tokens** for the machine consumers plus identity-based access for humans — not IP rules, which would break the monitoring chain. Additionally, five of those eight hosts are DNS-only records today, so Access cannot gate them without first re-pointing them through the proxy. That design work is batch 3 of the edge lockdown story.
+
+Until then: treat every staging host as public. No secrets in staging-only config, no "it's just staging" data relaxations.
+
+## Verification Procedures
+
+Every edge change must be verified externally after propagation and the evidence recorded in the audit plan's results tables. The battery:
+
+1. **TLS floor**: Python OpenSSL probes per host — TLS 1.0 and 1.1 must fail, 1.2 and 1.3 must succeed.
+2. **HSTS presence**: `curl -sI` per proxied host — expect the zone directives verbatim.
+3. **Staging exposure**: unauthenticated `curl` per `-stag` host — documents what the internet sees.
+4. **R2 enumeration**: root fetch, `?list-type=2`, and random-key probes per public bucket — expect uniform 404 with no listing XML.
+5. **Probe from the right position.** Residential probes prove what users see, not what machines see. If the question involves machine consumers, the probe must come from a comparable network position (CI itself is the honest probe).
+
+## Operational Procedure for Edge Changes
+
+1. Read-only inventory first. Mutations never precede the readback.
+2. Apply in reviewed batches — present the exact change list before applying. No autonomous production mutation on a first pass.
+3. Verify externally immediately after applying; propagation is typically under a minute for zone settings.
+4. Record evidence in `security/audit-plan` results tables with probe output, not assertions.
+5. DNS record changes (new hosts, proxy-status flips) are architecture changes, not config tweaks — they decide which security layer protects the host at all. They get the same review weight as code.
