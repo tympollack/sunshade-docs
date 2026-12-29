@@ -94,6 +94,23 @@ Deploy smoke tests (GitHub Actions/Azure), the admin gateway health probes (Verc
 
 The Windows curl build uses Schannel, which silently ignores `--tlsv`/`--tls-max` constraints and will happily report success for a TLS version the server refuses. TLS floor verification on Windows must use Python's `ssl` module (OpenSSL-backed) with explicit `minimum_version`/`maximum_version` and `ALL:@SECLEVEL=0` ciphers for legacy probes. The procedure is embedded in the audit evidence for 2026-12-28 and should be copied verbatim.
 
+## Free-Plan Constraint Matrix (verified 2026-12-28)
+
+Cloudflare free-plan zones have hard feature walls that shape what hardening is even possible. Verified by API entitlement errors during batch 2:
+
+| Feature | Free-plan reality |
+| :--- | :--- |
+| Managed WAF ruleset | Cloudflare Managed Free Ruleset — deployed and active by default on all zones (baseline OWASP-ish coverage exists; verified in rulesets readback) |
+| DDoS L7 | Active by default on all zones |
+| Rate limiting rules | Available, but enforcement actions only — period capped at 10 seconds |
+| Rate limiting **log action** | **Not entitled.** Log-first observation is impossible for CF rate limiting on free zones |
+| Bot Fight Mode | Available but cannot be bypassed by any rule mechanism (the pym-portal incident lesson) — unusable where machine consumers exist |
+| Custom WAF rules | Available (the ruleset shell exists) |
+
+**Design consequence**: the audit doctrine of log-then-enforce cannot be executed for rate limiting on Cloudflare free zones, and blind general enforcement is unsafe (browsers burst 50-100 asset requests within seconds on first page load — naive per-IP caps hit legitimate users). The resolution adopted: general rate limiting belongs to the Vercel track, where the log action exists on all tiers including Hobby — and that is also where the rate-sensitive applications actually live. Cloudflare free zones carry no general rate limiting for now; narrow enforcement on auth-shaped paths (where legitimate per-IP rates are self-evidently low) is permissible as a designed batch after endpoint inventory, not a blind one.
+
+Plan upgrades are an owner decision. The concrete unlocks: rate-limit log action, OWASP managed ruleset beyond the free baseline, configurable Bot Management with real skip support, and Cloudflare Access service tokens at useful scale.
+
 ## Staging Exposure — Known Open Item
 
 As of 2026-12-28 there are **zero Cloudflare Access applications** and eight staging hosts return HTTP 200 to the unauthenticated internet: `hub-stag`, `track-stag`, `cozy-stag`, `learn-stag`, `links-stag`, `staging-links`, `valerie-stag` (sunshade.icu) and `portal-stag` (pymenergy.com).
