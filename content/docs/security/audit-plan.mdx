@@ -322,6 +322,9 @@ Harden the edge layer: TLS floor, WAF rules, R2 bucket scopes, and staging acces
 | 2026-12-28 | all 6 zones | WAF rules inventory | **FAIL**: zero custom WAF rules anywhere; pymenergy.com has an empty ruleset shell. Note Bot Fight Mode disabled on pymenergy.com since the 2026-12-28 incident — that zone currently has no bot mitigation | API readback firewall rules + rulesets |
 | 2026-12-28 | pymenergy.com | Free-plan Bot Fight Mode mechanics | Documented hard lesson: BFM on free plan runs outside the Ruleset Engine; skip/allow/custom rules cannot bypass it. Machine consumers (GitHub Actions, Vercel probes) are datacenter traffic and heuristics block them. Full writeup in `security/edge-security` | Incident postmortem, deploy run 52274151177 green after toggle |
 
+| 2026-12-28 | sunshade.icu, pymenergy.com | WAF managed ruleset readback | PASS — Cloudflare Managed Free Ruleset and DDoS L7 ruleset are deployed and active by default on both zones; baseline coverage exists without action | API rulesets listing per phase |
+| 2026-12-28 | all 6 zones | Rate limiting deployment attempt (log mode) | **Blocked by plan entitlement, two layers**: free zones cap rate-limit period at 10 seconds, and the log action is not entitled at all — log-first doctrine is impossible for CF rate limiting on the free plan. Decision recorded in `security/edge-security`: general rate limiting moves to the Vercel track where log exists on all tiers; CF zones carry none for now | API entitlement errors on PUT http_ratelimit entrypoint |
+
 TLS floor decision note: the procedure text above mentions TLS 1.3. Batch 1a enforced 1.2 deliberately — 1.2 is the broad-compatibility floor (universal since ~2014) and 1.3-only risks legitimate older clients for marginal gain. Tightening to 1.3 remains a future reviewed-batch decision per client compatibility evidence.
 
 ---
