@@ -21,6 +21,7 @@
     { "slug": "puk-huk", "repo": "tympollack/puk-huk", "label": "Puk Huk", "wave": 3, "stack": "flutter" },
     { "slug": "pocket-pitch", "repo": "tympollack/pocket-pitch", "label": "Pocket Pitch", "wave": 3, "stack": "flutter" },
     { "slug": "finger-fever", "repo": "tympollack/finger-fever", "label": "Finger Fever", "wave": 3, "stack": "flutter" },
-    { "slug": "critterverse", "repo": "tympollack/critterverse", "label": "Critterverse", "wave": 3, "stack": "nextjs" }
+    { "slug": "critterverse", "repo": "tympollack/critterverse", "label": "Critterverse", "wave": 3, "stack": "nextjs" },
+    { "slug": "ball-kick", "repo": "tympollack/ball-kick", "label": "Ball-Kick", "wave": 3, "stack": "unity" }
   ]
 }
