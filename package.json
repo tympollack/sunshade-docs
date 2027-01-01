@@ -13,7 +13,8 @@
     "assets:generate": "node scripts/generate-assets.mjs",
     "test": "node --test tests/*.test.mjs",
     "types:check": "next typegen && tsc --noEmit",
-    "compile-docs": "node scripts/compile-docs.mjs"
+    "compile-docs": "node scripts/compile-docs.mjs",
+    "lint": "eslint --max-warnings 5"
   },
   "dependencies": {
     "@digitalcanopy/analytics": "^0.3.0",
@@ -37,6 +38,13 @@
     "postcss": "^8.5.35",
     "sharp": "^0.35.5",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
+    "@digitalcanopy/eslint-config": "^0.2.0",
+    "eslint-config-next": "16.5.3"
+  },
+  "overrides": {
+    "eslint": "$eslint"
   }
 }

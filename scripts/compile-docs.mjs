@@ -27,7 +27,6 @@
  */
 import { execFileSync, execSync } from 'node:child_process';
 import {
-  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -35,7 +34,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { basename, extname, join, relative, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -83,19 +82,6 @@ function formatName(str) {
 
 function yamlEscape(str) {
   return String(str).replace(/["\\]/g, '\\$&');
-}
-
-function runGit(args, cwd, { allowFail = false } = {}) {
-  try {
-    return execFileSync('git', args, {
-      cwd,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    }).trim();
-  } catch (err) {
-    if (allowFail) return null;
-    throw err;
-  }
 }
 
 /**
@@ -310,7 +296,7 @@ function cloneRepoTree(entry, discovery, token) {
     );
   } catch (err) {
     const cleanMsg = sanitizeSecrets(err.message || 'clone failed', token);
-    throw new Error(`git clone of ${entry.repo}@${discovery.ref} failed: ${cleanMsg}`);
+    throw new Error(`git clone of ${entry.repo}@${discovery.ref} failed: ${cleanMsg}`, { cause: err });
   }
 
   // Remove the .git directory: the cache is a plain tree, never a working repo.
@@ -930,7 +916,7 @@ function readLockfile() {
   if (!existsSync(LOCKFILE_PATH)) return {};
   try {
     const raw = JSON.parse(readFileSync(LOCKFILE_PATH, 'utf8'));
-    const { $comment, ...entries } = raw;
+    const { $comment: _discardedComment, ...entries } = raw;
     return entries;
   } catch {
     return {};
