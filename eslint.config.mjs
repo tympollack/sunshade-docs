@@ -20,6 +20,11 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     ".next/**",
+    // Fumadocs generated output (.source) — dot-dirs are already implicit
+    // ignores in flat config, but explicit is fragile-proof: an explicit
+    // path argument or a config change must never pull generated files
+    // (with their @ts-nocheck headers) into the lint surface.
+    ".source/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
