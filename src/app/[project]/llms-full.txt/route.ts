@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve, extname, basename } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, extname, basename } from 'node:path';
 
 export const dynamic = 'force-static';
 export const revalidate = false;

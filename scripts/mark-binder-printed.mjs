@@ -46,7 +46,9 @@ function resolveDefaultOperator(rootDir) {
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
     if (name) return name;
-  } catch {}
+  } catch {
+    // git identity unavailable — fall through to env-var identity below
+  }
   return process.env.GIT_AUTHOR_NAME || process.env.USERNAME || process.env.USER || 'operator';
 }
 

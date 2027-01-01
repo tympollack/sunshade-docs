@@ -32,13 +32,13 @@ function incrementSemver(current, type) {
   return `${maj}.${min}.${pat + 1}`;
 }
 
-let newTag = '';
+let newTag;
 
 // 2. Bump version based on repo stack
 if (fs.existsSync('package.json')) {
   newTag = run(`npm version ${bump} -m "chore(release): %s"`);
 } else {
-  let latestTag = 'v0.0.0';
+  let latestTag;
   try {
     latestTag = run('git describe --tags --abbrev=0 --match "v*"');
   } catch {

@@ -20,6 +20,26 @@ on:
         type: boolean
 
 jobs:
+  # Independent lint gate: unconditional so the release-skip optimization in
+  # build-and-deploy cannot bypass it — code-quality PRs rarely change
+  # release tags, but they are exactly what lint exists to gate.
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
   build-and-deploy:
     runs-on: ubuntu-latest
     permissions:
