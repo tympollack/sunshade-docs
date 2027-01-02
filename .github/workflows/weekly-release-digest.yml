@@ -1,0 +1,110 @@
+name: Weekly Release Digest
+
+on:
+  schedule:
+    # Mondays at 13:00 UTC
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-digest:
+    name: Fetch Release Digest
+    runs-on: ubuntu-latest
+    outputs:
+      has_changes: ${{ steps.sync.outputs.has_changes }}
+    steps:
+      - name: Checkout sunshade-docs
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run Release Digest Synchronizer
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
+        run: node scripts/sync-releases.mjs
+
+      - name: Upload Digest Files
+        if: steps.sync.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-digest
+          path: |
+            content/docs/changelog/releases-history.json
+            content/docs/changelog/index.md
+
+  verify-digest:
+    name: Verify Digest (Unprivileged)
+    needs: fetch-digest
+    if: needs.fetch-digest.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout sunshade-docs
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Download Digest Files
+        uses: actions/download-artifact@v4
+        with:
+          name: release-digest
+          path: content/docs/changelog
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run Tests
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
+  open-digest-pr:
+    name: Open Release Digest PR
+    needs: [fetch-digest, verify-digest]
+    if: needs.fetch-digest.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout sunshade-docs
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Download Digest Files
+        uses: actions/download-artifact@v4
+        with:
+          name: release-digest
+          path: content/docs/changelog
+
+      - name: Open Pull Request for New Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/weekly-release-digest-$(date -u +%Y-%m-%d)"
+          git config user.name "sunshade-docs-bot"
+          git config user.email "docs-bot@sunshade.icu"
+          git checkout -b "$BRANCH"
+          git add content/docs/changelog/releases-history.json content/docs/changelog/index.md
+          git commit -m "chore(docs): weekly release digest $(date -u +%Y-%m-%d)"
+          git push --force-with-lease origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "docs: weekly release digest ($(date -u +%Y-%m-%d))" \
+            --body "Automated weekly synchronization of published GitHub Release tags into \`content/docs/changelog/releases-history.json\` and plain-Markdown \`content/docs/changelog/index.md\` (leaves \`docs-releases.json\` owned by \`scripts/compile-docs.mjs\`)." || true
