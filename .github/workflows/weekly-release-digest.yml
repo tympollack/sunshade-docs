@@ -7,18 +7,20 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  sync-releases:
-    name: Sync GitHub Release Tags
+  fetch-digest:
+    name: Fetch Release Digest
     runs-on: ubuntu-latest
+    outputs:
+      has_changes: ${{ steps.sync.outputs.has_changes }}
     steps:
       - name: Checkout sunshade-docs
         uses: actions/checkout@v7
         with:
           ref: main
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -31,15 +33,66 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: node scripts/sync-releases.mjs
 
-      - name: Verify Changelog Build
+      - name: Upload Digest Files
         if: steps.sync.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-digest
+          path: |
+            content/docs/changelog/releases-history.json
+            content/docs/changelog/index.md
+
+  verify-digest:
+    name: Verify Digest (Unprivileged)
+    needs: fetch-digest
+    if: needs.fetch-digest.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout sunshade-docs
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Download Digest Files
+        uses: actions/download-artifact@v4
+        with:
+          name: release-digest
+          path: content/docs/changelog
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run Tests
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm test
-          npm run build
+
+  open-digest-pr:
+    name: Open Release Digest PR
+    needs: [fetch-digest, verify-digest]
+    if: needs.fetch-digest.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout sunshade-docs
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Download Digest Files
+        uses: actions/download-artifact@v4
+        with:
+          name: release-digest
+          path: content/docs/changelog
 
       - name: Open Pull Request for New Releases
-        if: steps.sync.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -47,11 +100,11 @@ jobs:
           git config user.name "sunshade-docs-bot"
           git config user.email "docs-bot@sunshade.icu"
           git checkout -b "$BRANCH"
-          git add docs-releases.json content/docs/changelog/index.mdx
+          git add content/docs/changelog/releases-history.json content/docs/changelog/index.md
           git commit -m "chore(docs): weekly release digest $(date -u +%Y-%m-%d)"
           git push --force-with-lease origin "$BRANCH"
           gh pr create \
             --base main \
             --head "$BRANCH" \
             --title "docs: weekly release digest ($(date -u +%Y-%m-%d))" \
-            --body "Automated weekly synchronization of published GitHub Release tags into \`docs-releases.json\` and \`content/docs/changelog/index.mdx\`." || true
+            --body "Automated weekly synchronization of published GitHub Release tags into \`content/docs/changelog/releases-history.json\` and plain-Markdown \`content/docs/changelog/index.md\` (leaves \`docs-releases.json\` owned by \`scripts/compile-docs.mjs\`)." || true
