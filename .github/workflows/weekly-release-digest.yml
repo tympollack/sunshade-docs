@@ -1,0 +1,57 @@
+name: Weekly Release Digest
+
+on:
+  schedule:
+    # Mondays at 13:00 UTC
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-releases:
+    name: Sync GitHub Release Tags
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sunshade-docs
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run Release Digest Synchronizer
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
+        run: node scripts/sync-releases.mjs
+
+      - name: Verify Changelog Build
+        if: steps.sync.outputs.has_changes == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Open Pull Request for New Releases
+        if: steps.sync.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/weekly-release-digest-$(date -u +%Y-%m-%d)"
+          git config user.name "sunshade-docs-bot"
+          git config user.email "docs-bot@sunshade.icu"
+          git checkout -b "$BRANCH"
+          git add docs-releases.json content/docs/changelog/index.mdx
+          git commit -m "chore(docs): weekly release digest $(date -u +%Y-%m-%d)"
+          git push --force-with-lease origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "docs: weekly release digest ($(date -u +%Y-%m-%d))" \
+            --body "Automated weekly synchronization of published GitHub Release tags into \`docs-releases.json\` and \`content/docs/changelog/index.mdx\`." || true
