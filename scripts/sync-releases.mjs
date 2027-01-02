@@ -257,7 +257,7 @@ export async function syncReleases(options = {}) {
 
   const existingHistory = loadInitialHistory(rootDir, historyPath);
 
-  let discovered = [];
+  let discovered;
   if (options.mock) {
     discovered = options.mockReleases || MOCK_RELEASES;
   } else {
